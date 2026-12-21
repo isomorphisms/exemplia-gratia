@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemplia gratia · Mathematics in use</title>
+<style>
+:root{color-scheme:light dark;--paper:#f8f5ec;--ink:#172d32;--blue:#075f67;--muted:#4b6265;--wash:#e8eee7;--faint:#bccbc5;--red:#9d3e20;--soft:#f6e6d9;--ui:system-ui,sans-serif;--number:ui-monospace,monospace}
+@media(prefers-color-scheme:dark){:root{--paper:#122224;--ink:#f0ede5;--blue:#89d7cf;--muted:#b3c5c3;--wash:#1c3435;--faint:#436060;--red:#ffac82;--soft:#442f29}}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 23px 3rem;max-width:850px;background:var(--paper);color:var(--ink);font:1.16rem/1.56 Georgia,'Times New Roman',serif}
+h1,h2,h3,p,figure,table{margin:0 0 1rem}
+h1,h2,h3{font-weight:500;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.6rem,7.4vw,4.6rem);letter-spacing:-.045em;font-style:italic;margin:.28em 0 .18em}
+h2{font-size:clamp(1.9rem,5.6vw,3rem);letter-spacing:-.035em;margin-top:.5rem}
+h3{font-size:1.5rem;margin-top:1.4rem}
+a{color:var(--blue);text-underline-offset:.17em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+header{border-top:6px solid var(--blue);padding-top:1.1rem}
+.small,.mark,nav,.controls,table,.note,.diagram,summary,.related,footer{font: .93rem/1.46 var(--ui)}
+.mark{font-weight:700;text-transform:uppercase;letter-spacing:.13em;font-size:.75rem;color:var(--blue)}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.line a{font: .88rem var(--ui)}
+.intro{font-size:1.21rem;max-width:56ch}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;padding:.35rem 0}
+nav a{padding:.21rem 0;font-weight:550}
+article,section{border-top:1px solid var(--blue);margin-top:1.8rem;padding-top:1.35rem;scroll-margin:12px}
+p{max-width:70ch}
+p.lead{font-size:1.22rem}
+.note,.small,footer{color:var(--muted)}
+.note{margin:1rem 0 .3rem;font-size:.87rem}
+.note a{font-weight:600}
+.related{margin:.8rem 0 0}
+figure{background:var(--wash);padding:1rem 1.15rem;margin:1.4rem 0}
+figure p:last-child,details p:last-child{margin-bottom:.15rem}
+strong,.answer{font-weight:700}
+label,button,select{font:inherit}
+button,select{background:var(--paper);color:var(--blue);border:1px solid var(--blue);border-radius:4px;padding:.53rem .7rem;cursor:pointer;min-height:42px;max-width:100%}
+button[aria-pressed=true]{background:var(--blue);color:var(--paper)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.controls,.choice{display:flex;align-items:center;flex-wrap:wrap;gap:.45em .6em}
+.controls{justify-content:space-between;margin-bottom:.84rem}
+.controls label,.choice span{font-weight:650}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--faint);padding:.51rem .36rem;text-align:right}
+th{font-weight:600}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+caption{color:var(--blue);font-weight:600;text-align:left;margin:.35rem 0 .25rem}
+code,.digits{font: .93em var(--number);font-variant-numeric:tabular-nums}
+.highlight{color:var(--red);font-weight:700}
+details{margin:1rem 0;border-top:1px solid var(--faint);border-bottom:1px solid var(--faint);padding:.75rem 0}
+summary{font-weight:650;cursor:pointer;color:var(--blue)}
+details[open] summary{margin-bottom:.75rem}
+details p{font-size:1.06rem}
+.formula{padding:.65rem .8rem;color:var(--blue);background:var(--wash);font-size:1.05rem;overflow-wrap:anywhere}
+.diagram{margin:.5rem 0 1.12rem}
+.clock{display:grid;grid-template-columns:70px minmax(0,1fr);gap:.65rem .75rem;align-items:center}
+.track{display:flex;width:100%;height:1.8rem;position:relative;isolation:isolate;align-items:center}
+.track b{height:.72rem;background:var(--faint)}
+.track i{height:.72rem;flex:1;background:var(--blue)}
+.track em{height:1.21rem;width:1.21rem;border:2px solid var(--wash);position:absolute;translate:-50% 0;border-radius:100%;background:var(--red)}
+.track:after{content:"";position:absolute;inset:.07rem 0 .07rem 62.5%;border-left:1px dashed var(--ink)}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}
+.scale span{width:0;display:flex;justify-content:center;overflow:visible}
+.dot{color:var(--red);font-size:1.18em}
+.permutation{font-family:var(--number);letter-spacing:.24em;font-size:1.05rem}
+#pairs td,#pairs th{text-align:center}
+#pairs td:nth-child(1),#pairs th:nth-child(1){text-align:left}
+#pairs .markorder{color:var(--red);font-weight:700}
+#pairs td:last-child,#pairs th:last-child{text-align:right}
+#ranks td,#ranks th{padding:.38rem;text-align:center}
+#ranks td{border:2px solid var(--wash);background:var(--blue);color:var(--paper)}
+#ranks td.zero{background:var(--paper);color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;align-items:start}
+#tags a{display:inline-block;margin-right:.45rem}
+#tags th,#tags td{text-align:left;vertical-align:top}
+#tags th{width:39%}
+#tags tr:target{background:var(--soft)}
+footer{margin-top:2.2rem;border-top:3px solid var(--blue);padding-top:1rem}
+@media(max-width:620px){body{font-size:1.09rem;padding:0 17px 2.2rem}.grid{grid-template-columns:1fr;gap:.3rem}.intro,p.lead{font-size:1.13rem}figure{margin:1rem -6px;padding:.9rem .75rem}th,td{padding:.48rem .22rem}table{font-size:.855rem}.mark{letter-spacing:.085em;font-size:.7rem}#tags th{width:37%}.clock{grid-template-columns:58px minmax(0,1fr);margin-right:.4rem}.permutation{letter-spacing:.14em}#swap span{width:100%}.controls{justify-content:flex-start}.choice{gap:.35rem}h3{font-size:1.33rem}}
+@media print{body{--paper:white;--ink:black;--blue:#064d50;--wash:#eee;--red:#892e1c;--muted:#32474a;font-size:11pt}figure,table{break-inside:avoid}h2,h3{break-after:avoid}article{break-before:page}button[aria-pressed=false]{display:none}*{print-color-adjust:exact}}
+</style>
+</head>
+<body id="top">
+<header>
+<div class="line"><span class="mark">Mathematics in use</span><a href="#tags">Index by concept ↓</a></div>
+<h1>Exemplia gratia</h1>
+<p class="intro">At minute five, two doughs contain the same ingredients. Both have had five minutes in the mixer. Can the next baker predict loaf volume from that information alone?</p>
+<nav aria-label="Cases"><a href="#mixer">In the mixer</a><a href="#shoal">Zebrafish</a><a href="#crumb">Inside a loaf</a><a href="#islands">Islands</a><a href="#weights">Rankings</a><a href="#method">How to add a case</a></nav>
+</header>
+<main>
+<article id="mixer">
+<div class="line"><span class="mark">01 &nbsp; Whole wheat</span><a href="#tags">Index</a></div>
+<h2>When should the bran go back in?</h2>
+<p>A roller mill separates out the bran and middlings. To make whole wheat bread you can put them back. Should you wait until the dough has started to form?</p>
+<p>Alessio Cappelli and colleagues tried five timings. Take two batches. Start kneading both, add the bran and middlings to one after two minutes, and wait until minute five to add them to the other.</p>
+<figure>
+<div class="diagram">
+<div class="clock" role="img" aria-label="In an eight-minute knead, one batch gets the bran and middlings at two minutes, the other at five. Both knead for three more minutes after the five-minute mark.">
+<strong>Early</strong><div class="track"><b style="width:25%"></b><i></i><em style="left:25%"></em></div>
+<strong>Late</strong><div class="track"><b style="width:62.5%"></b><i></i><em style="left:62.5%"></em></div>
+<span>Minutes</span><div class="scale"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+</div>
+</div>
+<p class="small"><span class="dot">●</span> Add bran and middlings. From minute five both batches get three more minutes of kneading, 81 minutes to ferment and proof, then 55 minutes at 180 °C.</p>
+<div class="controls">
+<div class="choice"><label for="fraction">Bran + middlings</label><select id="fraction"><option value="10">10%</option><option value="20">20%</option><option value="30">30%</option></select></div>
+<div class="choice"><label for="property">Measure</label><select id="property"><option value="volume">Loaf volume per kg</option><option value="density">Crumb density</option></select></div>
+</div>
+<div id="bread-result" aria-live="polite">
+<p class="small" id="formula">279 g refined flour, 10.18 g middlings, 20.82 g bran. Water at 55.5% of flour weight.</p>
+<table><caption id="unit">Specific volume in L/kg · mean ± SD</caption>
+<thead><tr><th scope="col">Added at</th><th scope="col">Minute 2</th><th scope="col">Minute 5</th></tr></thead>
+<tbody><tr><th scope="row">3 replicates each</th><td id="early">3.13 ± 0.09</td><td id="late">2.90 ± 0.10</td></tr></tbody></table>
+<p class="answer" id="change">Early minus late gives +0.23 L/kg.</p>
+<p id="inference">The researchers measured loaf volume by millet displacement. Across the experiment they detected a timing effect on specific volume. They found no significant interaction with the fraction added.</p>
+</div>
+<figcaption class="small">Changing the fraction also changes the water allowance. Each comparison holds the fraction fixed. The differences above are descriptive. The statistical tests cover all five timings and all three fractions.</figcaption>
+</figure>
+<p>For buying bran the batches are interchangeable. For predicting how big a loaf a kilogram will make, timing matters. Switch the measurement to crumb density. The researchers found no clear timing effect there. Taking a piece from inside the loaf changes what goes on the scale.</p>
+<p>There’s a wrinkle if you want to turn this into a rule for a bread machine. At 20% the two means go the other way, 2.46 against 2.51 L/kg. With three replicates in each cell, that reversal alone gives little reason to program a different optimum.</p>
+<details open><summary>Where the algebra enters</summary>
+<p>Record grams of each ingredient in a column. The physically available amounts form a nonnegative cone. Allow signed changes in stock and the columns form a real vector space. In either account the order of the additions disappears.</p>
+<p>Now record the instructions. Write <em>add</em> for returning the fractions and <em>knead</em> for running the mixer for three minutes. At the two-minute mark you can execute either sequence.</p>
+<p class="formula">Early &nbsp; add → knead<br>Late &nbsp; knead → add</p>
+<p>Swapping the instructions preserves the inventory and the clock. At 10% the loaves from the two schedules differ by 0.23 L/kg on average. This is evidence for <strong>noncommuting operations</strong> as seen through this particular measurement. The algebra is an interpretation of the experiment.</p>
+<p>A recipe writer has a harder question. Which histories can share a single next instruction without losing anything of interest?</p>
+</details>
+<details id="histories"><summary>What counts as the same state?</summary>
+<p>Choose an observable, say the distribution of final loaf volumes. Two histories are equivalent if they allow the same continuations and every one of those continuations gives the same distribution. Treat impossible continuations as a separate outcome.</p>
+<p>Append the same admissible step to both. Every remaining test was already among the original tests, with that step at its beginning. Equivalence therefore survives appending a step. This is a <strong>right congruence</strong> on histories, with instructions written in time order.</p>
+<p>A single distinguishing continuation suffices to refute exact equivalence. With experimental noise, the observations provide evidence about distributions. Failure to detect a difference on one bake cannot establish equality for every continuation.</p>
+<p>For an exact calculation, take the 10% pair of reported means. An inventory-only fit giving both rows equal weight predicts 3.015 L/kg twice. The residuals are +0.115 and −0.115 L/kg. They have opposite signs according to which instruction came first. Those residuals describe two means. Variation between individual loaves is a separate question.</p>
+</details>
+<p class="note">Cappelli, Guerrini, Cini &amp; Parenti (2019), <a href="https://doi.org/10.1016/j.jcs.2019.102852">Improving whole wheat dough tenacity and extensibility</a>. <a href="https://www.academia.edu/127647563/Improving_whole_wheat_dough_tenacity_and_extensibility_A_new_kneading_process">Tables 1b, 4b, 5 and §§2.2–2.5</a>. Same Verna wheat, 9 g salt, 13 g yeast, 20 °C and 110 rpm. The two selected timings avoid the dry premix used at minute zero.</p>
+<p class="related">Follow <a href="#forget">loss of information</a> to the fish, or follow the bread into <a href="#crumb">the oven</a>.</p>
+</article>
+<article id="shoal">
+<div class="line"><span class="mark">02 &nbsp; Danio rerio</span><a href="#tags">Index</a></div>
+<h2>Which fish goes through the door next?</h2>
+<p>Two square rooms, each 30 cm across, communicate through a corridor 57 cm long and 10 cm wide. A camera looks down into six centimetres of water. After the first zebrafish heads out, will its nearest neighbour be the next through?</p>
+<figure>
+<div class="controls"><div class="choice" id="fish-size" role="group" aria-label="Fish in a group"><span>Fish in a group</span><button aria-pressed="true" data-size="5">5</button><button aria-pressed="false" data-size="10">10</button><button aria-pressed="false" data-size="20">20</button></div></div>
+<div aria-live="polite"><p id="fish-head" class="answer">1,456 exits across 12 replicates</p>
+<p id="fish-reading">In groups of five, the nearest neighbour followed first in 82% of the recorded exits. The second-nearest followed first in 12%. The reference instant is when the first fish leaves.</p>
+<p id="fish-caution" class="small">Figures 4A and 6. Kendall’s rank correlation rose from 0.06 four seconds before departure to 0.75 at departure. Each group contributed many exits during one hour.</p></div>
+</figure>
+<p>With twenty fish the researchers kept group counts but omitted individual tracking. You can count fish without knowing which is which. To compare a distance rank with an exit rank, you need to identify the same individual at two moments.</p>
+<h3>Where the bijection comes from in a group of five</h3>
+<p>Consider a complete five-fish departure without ties. The initiator takes rank 1 in both lists. Name the four followers 2, 3, 4 and 5 by increasing distance from that fish at departure. As they file through the opening, write those names down. Every name occurs exactly once. The bijection follows from tracking each individual through a complete departure.</p>
+<p>For each exit position, tally the distance ranks that filled it. This answers the nearest-neighbour question. Can we also recover how often <em>all four</em> followers left in distance order?</p>
+<figure id="exchange">
+<div class="controls"><div class="choice" id="swap" role="group" aria-label="Constructed departures"><span>Two departures</span><button aria-pressed="true" data-case="together">Swaps together</button><button aria-pressed="false" data-case="apart">Swaps apart</button></div></div>
+<div class="grid">
+<div>
+<table id="pairs"><caption>Distance ranks in exit order</caption><thead><tr><th>Event</th><th>Followers</th><th>In order?</th></tr></thead><tbody><tr><th>First</th><td class="permutation">2345</td><td>Yes</td></tr><tr><th>Second</th><td class="permutation">3254</td><td>No</td></tr></tbody></table>
+<p aria-live="polite" id="ordered" class="answer">1 of 2 departures in order.</p>
+</div>
+<div>
+<table id="ranks"><caption>Counts by exit position →</caption><thead><tr><th>Distance ↓</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+<tbody><tr><th>2</th><td>1</td><td>1</td><td class="zero">0</td><td class="zero">0</td></tr><tr><th>3</th><td>1</td><td>1</td><td class="zero">0</td><td class="zero">0</td></tr><tr><th>4</th><td class="zero">0</td><td class="zero">0</td><td>1</td><td>1</td></tr><tr><th>5</th><td class="zero">0</td><td class="zero">0</td><td>1</td><td>1</td></tr></tbody></table>
+</div>
+</div>
+<figcaption class="small">A constructed proof using the study’s recording rule. These two departures are invented. Move the 2–3 swap into a different departure from the 4–5 swap. Every cell stays fixed.</figcaption>
+</figure>
+<p>In one log, the errors occur together. In the other, each departure has an error. The table forgets which errors happened together. To answer the new question, keep a count of complete matches before pooling the departures.</p>
+<details><summary>From a bijection to a point in a polytope</summary>
+<p>One departure gives a permutation matrix. Averaging these matrices gives a nonnegative matrix whose rows and columns each sum to one. Such matrices form the Birkhoff polytope. Here the two logs reach the same point by averaging different pairs of vertices.</p>
+<p>The trace of the average gives the mean number of followers in the right place. That number is two in both logs. The fraction of departures with <em>all</em> four in place is ½ in the first and zero in the second. This distinction persists with perfect measurements and exact arithmetic.</p>
+<p>An individual that disappears from view, two fish leaving in the same frame, or a return to the first room forces a decision about the domain of this map. Declaring it a permutation already commits us to handling such cases.</p>
+</details>
+<p class="note">Séguret, Collignon, Cazenille, Chemtob &amp; Halloy (2019), <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0206193">Loose social organisation of AB strain zebrafish groups in a two-patch environment</a>, tracking methods and <a href="https://journals.plos.org/plosone/article/figure?id=10.1371/journal.pone.0206193.g004">Figure 4 and caption</a>. The authors used rank comparisons including Kendall’s τ. The two-log argument is a separate deduction.</p>
+</article>
+<article id="crumb">
+<div class="line"><span class="mark">03 &nbsp; Bread crumb</span><a href="#tags">Index</a></div>
+<h2>How many of these holes are the same hole?</h2>
+<p>Cut a loaf across the middle. Two apparently separate holes in the slice might join a centimetre behind the cut. To find out, follow a path through the air without crossing any bread.</p>
+<p>Shuo Wang and colleagues scanned bread in three dimensions. In their samples a single connected pore accounted for roughly 99% of the void volume. That leaves room for many small closed pores. Counting them gives each the same vote as the largest one.</p>
+<figure>
+<table><caption>Two commercial breads from Wang’s Table 5-1</caption>
+<thead><tr><th>Quantity</th><th>Bread A</th><th>Bread D</th></tr></thead>
+<tbody><tr><td>Void volume / sample volume</td><td>79.8%</td><td>79.0%</td></tr>
+<tr><td>Largest pore / void volume</td><td>99.95%</td><td>99.70%</td></tr>
+<tr><td>Air permeability (darcy)</td><td>2.37</td><td>0.28</td></tr></tbody>
+</table>
+<figcaption class="small">The reported permeability of A is about 8.5 times that of D. The first two rows are means. The comparison uses different commercial breads and does not isolate a cause.</figcaption>
+</figure>
+<p>The first question asks how much air there is. The second asks where a path can go. The third asks what flow a pressure difference will produce. Even a very narrow passage can join two regions while offering considerable resistance to flow.</p>
+<h3>Where the oven enters</h3>
+<p>In a separate study, scans of dough made from two flours showed bubbles joining into a large connected cluster as the dough proofed. The cluster could still be closed to the outside. In the baked bread the researchers found an open network. Joining your neighbours and reaching the boundary are different events.</p>
+<p>Wang also changed the boundaries of the pores in a digital scan, one voxel at a time, testing whether a path crossed the sample. This uses <strong>percolation</strong> to ask about the robustness of the passage. The scan has a natural parameter of its own, the number of voxel layers added or removed. It has no fixed conversion to minutes in the oven.</p>
+<details><summary>What a slice can tell you about path components</summary>
+<p>Each path in the slice is a path in the loaf. Passing from slice to loaf therefore gives a well-defined map from the slice’s air components to the loaf’s air components, taking the air inside the sample as the domain.</p>
+<p>Two holes that join behind the cut have the same image under this map. It can also miss a closed bubble lying entirely above that plane. So neither injectivity nor surjectivity is guaranteed. Cuts, field of view and scan resolution are part of the observation.</p>
+</details>
+<p class="note">Wang, Austin &amp; Bell (2011), <a href="https://doi.org/10.1016/j.jcs.2011.05.004">It’s a maze</a>. Wang, <a href="https://api.research-repository.uwa.edu.au/ws/portalfiles/portal/4598992/Wang_Shuo_2015.pdf#page=126">Ab initio bread design</a>, §§2.3.2.1 and 5.3.2, Table 5-1. Chakrabarti-Bell, Wang &amp; Siddique (2014), <a href="https://doi.org/10.1016/j.foodres.2014.07.025">Flour quality and disproportionation of bubbles in bread doughs</a>.</p>
+<p class="related">Compare a different way to lose a component <a href="#islands">on a map</a>.</p>
+</article>
+<article id="islands">
+<div class="line"><span class="mark">04 &nbsp; From the parameters archive</span><a href="#tags">Index</a></div>
+<h2>Where did 5,486 islands go?</h2>
+<p>The 2012 <em>isomorphismes</em> post on the topology of the United States quotes a report about Great Britain. At a scale of 1 to 625,000 the database listed 6,289 islands. The mapmakers had drawn coastlines for 803 of them.</p>
+<p>The tempting explanation is a change of scale. Read the quotation again. At that <em>same</em> scale the other 5,486 islands had point records. A query asking only for outlines would discard them all.</p>
+<p>For an inventory, the points count. For a coastline calculation, the length around each of those islands is missing. Assigning it zero would turn an omission in the map into a property of the coast.</p>
+<details><summary>Components, holes and genus</summary>
+<p>A point by itself can be a connected component. Replacing a small isolated island by an isolated point need not change the number of components at all. Discarding the point does.</p>
+<p>For an idealization, remove <em>n</em> disjoint closed round disks from a sphere, with <em>n</em> positive. What remains has genus zero and first Betti number <em>n</em> − 1. Loops around the missing disks satisfy one relation. The historical database counts alone do not determine the genus of a surface.</p>
+</details>
+<p class="note"><a href="https://isomorphismes.tumblr.com/post/28789522291/topology-of-the-united-states">Topology of the United States</a>, 5 August 2012, <a href="https://isomorphismes.wordpress.com/2012/08/05/topology-of-the-united-states/">archived text and quotation</a>. These are historical figures reported in the post. The same-scale reading and topological clarification are editorial additions.</p>
+</article>
+<article id="weights">
+<div class="line"><span class="mark">05 &nbsp; From the parameters archive</span><a href="#tags">Index</a></div>
+<h2>Why does the $2 purse accessory win?</h2>
+<p>A client wanted shoppers to move sliders for the features they cared about. Price could pull a dress up the list, the wrong colour could push it down. Then a $2 purse accessory turned up among the dresses.</p>
+<p>There are two decisions here. Which items belong in the list? Among those, what trade should a shopper be allowed to make between price and colour? If the category is wrong, a perfectly well executed ranking can put the wrong object first.</p>
+<p>Hold the catalogue fixed. Each item gives a column of feature values. The sliders specify the weights that turn a column into a score. That rule is a <strong>covector</strong>. A price change moves the item. A change of mind moves the covector.</p>
+<details open><summary>Which changes of mind can change the winner?</summary>
+<p>Subtract the second item’s features from the first item’s features and score that difference. Positive favours the first. Negative favours the second. Zero is a tie.</p>
+<p class="formula">weight · (first_item − second_item) = 0</p>
+<p>For distinct feature columns this is a hyperplane in weight space. Every pair contributes a possible wall. Within each open region cut out by these walls, the ranking stays fixed. Multiplying all weights by the same positive number leaves you in that region. A weighted sum becomes a weighted average under the usual normalization with nonnegative weights summing to one.</p>
+</details>
+<h3>Who chose the distribution of weights?</h3>
+<p>The post’s 2015 addendum points to a study of the 2008 <em>U.S. News</em> rankings. Huggins and Pachter varied the weights of seven categories. For Georgia Tech they found that the shortest rank interval covering at least 95% of weight directions ran from 25th to 73rd.</p>
+<p>Here 95% refers to solid angle in the nonnegative orthant. A population of applicants might concentrate its preferences in a very small part of that region. Four of the seven category scores also had to be reconstructed from published rankings and totals. The choice of measure and the reconstruction both belong in the example.</p>
+<p class="note"><a href="https://isomorphismes.tumblr.com/post/98244572999/covectors">Covectors are weighted averages</a> in the <a href="https://isomorphismes.tumblr.com/tagged/parameters">parameters archive</a>. The store is a design anecdote. Huggins &amp; Pachter, <a href="https://arxiv.org/pdf/0805.1026">Selecting universities</a>, pp. 2–3 and §§4.2–4.3, supply the quantitative case.</p>
+</article>
+<section id="tags">
+<div class="line"><span class="mark">Cross-index</span><a href="#top">Beginning ↑</a></div>
+<h2>Find a concept in use</h2>
+<table><thead><tr><th>Concept</th><th>What does it do here?</th></tr></thead><tbody>
+<tr id="parameters"><th>Parameters</th><td><a href="#mixer">Move the addition time</a> <a href="#weights">Vary the weights</a> <a href="#islands">Fix map scale</a></td></tr>
+<tr><th>Right congruence</th><td><a href="#histories">Append the same instructions to two histories</a></td></tr>
+<tr><th>Noncommutativity</th><td><a href="#mixer">Swap two instructions and finish both loaves</a></td></tr>
+<tr><th>Residuals</th><td><a href="#histories">Fit the same volume to both kneading schedules</a></td></tr>
+<tr id="forget"><th>Factorization through a map</th><td><a href="#mixer">Forget the order of mixing</a> <a href="#exchange">Pool the departures</a> <a href="#islands">Keep only outlines</a></td></tr>
+<tr><th>Injections and bijections</th><td><a href="#crumb">Trace holes from a section into a loaf</a> <a href="#shoal">Match the two ranks of one fish</a></td></tr>
+<tr><th>Doubly stochastic matrices</th><td><a href="#exchange">Average the fish permutations</a></td></tr>
+<tr><th>Percolation</th><td><a href="#crumb">Find the first passage across a scan</a></td></tr>
+<tr><th>Components</th><td><a href="#islands">Count isolated points</a> <a href="#crumb">Find a route through the crumb</a></td></tr>
+<tr><th>Dual space</th><td><a href="#weights">Find the weights at which a ranking changes</a></td></tr>
+</tbody></table>
+</section>
+<section id="method">
+<div class="mark">For the next entry</div>
+<h2>What can you afford to forget?</h2>
+<p>Give the reader the question that made somebody measure, sort, mix or count. Name the source and the unit of observation. Describe a specific operation, including any choices the practitioner had to make. Then point to the part of the operation where a mathematical idea does work.</p>
+<p>One recurring test is to take two records that look the same after simplification. Can the question still tell them apart? If it can, go back to the records and find the lost distinction.</p>
+<p class="formula">If summary(a) = summary(b), must answer(a) = answer(b)?</p>
+<p>If the answer is yes for every pair, the answer factors through the summary. On each nonempty fibre, give the summary the answer of any representative. Agreement makes the choice immaterial. This is an exact statement about a specified domain. An empirical investigation can give evidence about that agreement without settling it for every future case.</p>
+<h3>Which edits must travel together?</h3>
+<p>A coupled substitution can change the output from specific volume to crumb density. It must also change the sample boundary, units, measuring procedure, numbers and conclusion. In the fish study, moving from five fish to twenty removes the information required for an individual ranking. The honest output is a different, still answerable question about room occupancy.</p>
+<p>Keep the measurement, the source’s own interpretation and the mathematical reading distinguishable. Preserve the detail that would make the next substitution fail. Let one story live under several concepts and one concept lead back to several stories.</p>
+<p class="note">Related work in <a href="https://github.com/walnut-burgundy/reify/blob/0163a846e4b71d6495deb857447512001ced5197/docs/examples/coupled-substitution.idric">reify’s coupled substitution sketch</a> and <a href="https://github.com/walnut-burgundy/reify/blob/0163a846e4b71d6495deb857447512001ced5197/docs/teaching-progression.md">teaching notes</a>. The selectors in this notebook use locally checked records. They run independently of that sketch.</p>
+</section>
+</main>
+<footer><div class="line"><span>Exemplia gratia &nbsp; · &nbsp; Mathematics in use</span><a href="#top">Top ↑</a></div></footer>
+<script>
+'use strict';
+// Cappelli et al., Tables 1b and 5. The observation key includes both
+// the formulation and the endpoint. Store hundredths to preserve precision.
+const formulations = {
+  10: {flour:279, middlings:10.18, bran:20.82, water:55.5,
+       volume:[313,9,290,10], density:[32,9,33,7]},
+  20: {flour:248, middlings:20.36, bran:41.64, water:59.1,
+       volume:[246,9,251,12], density:[39,6,47,17]},
+  30: {flour:217, middlings:30.53, bran:62.47, water:63,
+       volume:[206,5,200,9], density:[45,10,57,3]}
+};
+const endpoints = {
+  volume:{name:'Specific volume', unit:'L/kg',
+    text:'The researchers measured loaf volume by millet displacement. Across the experiment they detected a timing effect on specific volume. They found no significant interaction with the fraction added.'},
+  density:{name:'Crumb density', unit:'g/mL',
+    text:'The researchers divided the mass of crumb by its volume. They detected an effect of the bran and middlings fraction on crumb density, but no significant effect of timing. These sample differences do not establish a timing effect.'}
+};
+const by_id = id => document.getElementById(id);
+const hundredths = number => (number/100).toFixed(2);
+function bake(fraction, property) {
+  const batch = formulations[fraction], observation = endpoints[property];
+  if (!batch || !observation || !Array.isArray(batch[property]) ||
+      batch[property].length !== 4 || !batch[property].every(Number.isFinite)) {
+    throw new Error('Incomplete comparison');
+  }
+  const [early_mean, early_sd, late_mean, late_sd] = batch[property];
+  const difference = early_mean - late_mean;
+  return {
+    formula:batch.flour+' g refined flour, '+batch.middlings+' g middlings, '+batch.bran+' g bran. Water at '+batch.water.toFixed(1)+'% of flour weight.',
+    unit:observation.name+' in '+observation.unit+' · mean ± SD',
+    early:hundredths(early_mean)+' ± '+hundredths(early_sd),
+    late:hundredths(late_mean)+' ± '+hundredths(late_sd),
+    change:'Early minus late gives '+(difference > 0 ? '+' : difference < 0 ? '−' : '')+hundredths(Math.abs(difference))+' '+observation.unit+'.',
+    inference:observation.text
+  };
+}
+function update_bread(){
+  const next = bake(by_id('fraction').value,by_id('property').value);
+  for(const [field, value] of Object.entries(next)) by_id(field).textContent=value;
+}
+for (const id of ['property','fraction']) by_id(id).addEventListener('change',update_bread);
+const shoals = {
+  5:{track:true,count:'1,456',detail:'In groups of five, the nearest neighbour followed first in 82% of the recorded exits. The second-nearest followed first in 12%. The reference instant is when the first fish leaves.',
+     source:'Figures 4A and 6. Kendall’s rank correlation rose from 0.06 four seconds before departure to 0.75 at departure. Each group contributed many exits during one hour.'},
+  10:{track:true,count:'277',detail:'In groups of ten, the authors compared departure order with proximity to the initiator. Their reported Kendall rank correlation rose from 0.08 four seconds before departure to 0.58 at departure.',
+      source:'Figures 4B and 6. The correlation compares the two orderings. The five-fish value of 82% for the first follower cannot be carried over.'},
+  20:{track:false,detail:'The researchers could count positions in the two rooms. For groups of twenty they omitted individual tracking because errors and processing time rose. A distance rank cannot be joined to an exit rank without that link.',
+      source:'Tracking and data analysis, Figure 2. One remaining question is what fraction of the fish detected in either room were in room 1. The denominator excludes the corridor.'}
+};
+function show_shoal(size){
+  const selection=shoals[size];
+  by_id('fish-head').textContent=selection.track ? selection.count+' exits across 12 replicates' : 'Individual ranks unavailable';
+  by_id('fish-reading').textContent=selection.detail;
+  by_id('fish-caution').textContent=selection.source;
+}
+const departures={together:['2345','3254'], apart:['3245','2354']};
+function tally(log) {
+  const matrix=Array.from({length:4},()=>[0,0,0,0]);
+  let ordered=0;
+  for(const sequence of log){
+    if([...sequence].sort().join('')!=='2345') throw new Error('Need four distinct ranked followers');
+    if(sequence==='2345') ordered++;
+    [...sequence].forEach((distance,position)=>matrix[Number(distance)-2][position]++);
+  }
+  return {matrix,ordered};
+}
+function show_log(which){
+  const log=departures[which];
+  const {matrix,ordered}=tally(log);
+  log.forEach((sequence,index)=>{
+    const row=by_id('pairs').tBodies[0].rows[index];
+    row.cells[1].textContent=sequence;
+    row.cells[2].textContent=sequence==='2345'?'Yes':'No';
+    row.classList.toggle('markorder',sequence==='2345');
+  });
+  matrix.forEach((counts,i)=>counts.forEach((count,j)=>{
+    const cell=by_id('ranks').tBodies[0].rows[i].cells[j+1];
+    cell.textContent=count;
+    cell.classList.toggle('zero',count===0);
+  }));
+  by_id('ordered').textContent=ordered+' of '+log.length+' departures in order.';
+}
+function switch_group(group, field, render){
+  const buttons=by_id(group).querySelectorAll('button');
+  for(const button of buttons) button.addEventListener('click',()=>{
+    render(button.dataset[field]);
+    for(const option of buttons) option.setAttribute('aria-pressed',String(button===option));
+  });
+}
+function reveal_topic(){
+  const topic=by_id(location.hash.slice(1));
+  if(topic && topic.tagName==='DETAILS') topic.open=true;
+}
+window.addEventListener('hashchange', reveal_topic);
+reveal_topic();
+switch_group('fish-size','size',show_shoal);
+switch_group('swap','case',show_log);
+update_bread();
+show_shoal(5);
+show_log('together');
+</script>
+</body>
+</html>
