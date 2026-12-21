@@ -1,0 +1,15 @@
+1/1: Building Elbow (Elbow.idric)
+Error: While processing right hand side of claim. When unifying:
+    (elbow : Point ** Fits original_reach elbow)
+and:
+    (elbow : Point ** Fits (Between (At 0 0 0) (At 6 0 0) 5 5) elbow)
+Mismatch between: 0 and 1.
+
+Elbow:119:9--119:19
+ 115 |   putStrLn ("change both (6,5)   " ++ verdict (change_reach (Between (At 0 0 0) (At 6 0 0) 5 5) first_pose))
+ 116 |   putStrLn ("change both (7,5)   " ++ verdict (change_reach (Between (At 0 0 0) (At 7 0 0) 5 5) first_pose))
+ 117 |
+ 118 | claim : Pose (Between (At 0 0 0) (At 6 0 0) 5 5)
+ 119 | claim = first_pose
+               ^^^^^^^^^^
+

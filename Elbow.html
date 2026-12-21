@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where was his elbow? · Exemplia gratia</title>
+<style>
+:root{color-scheme:light dark;--paper:#faf8f0;--ink:#202f2e;--aux:#505e5d;--rule:#c4cdc4;--teal:#046860;--rust:#ab3d1e;--tint:#e9eee4;--box:#fffefa;--sans:system-ui,-apple-system,sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#131c1d;--box:#192426;--ink:#f6f0df;--rule:#435454;--aux:#bfc9c8;--rust:#ffa585;--teal:#85daca;--tint:#203234}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:clamp(18px,2.2vw,21px)/1.53 Georgia,'Times New Roman',serif}
+main{max-width:740px;padding:0 clamp(16px,4vw,34px) 3rem;margin:auto}
+header{display:flex;gap:.5rem;justify-content:space-between;flex-wrap:wrap;padding:1.45rem 0 .8rem;border-bottom:1px solid var(--ink);color:var(--teal)}
+header,small,.eyebrow{font:700 .75rem/1.45 var(--sans);letter-spacing:.105em;text-transform:uppercase}
+header span:last-child,.quiet{color:var(--aux)}
+h1,h2{font-weight:normal;letter-spacing:-.036em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.65rem,8.5vw,4.6rem);margin:1.75rem 0 1rem}
+h2{font-size:clamp(2.05rem,6.4vw,3.1rem);margin:.55rem 0 1.2rem}
+p{margin:.92em 0} .intro{font-size:1.13em;line-height:1.4}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:.15em}a:hover{text-decoration-thickness:2px}
+sup{line-height:0;font:600 .7em var(--sans);vertical-align:super}
+section,footer{border-top:1px solid var(--rule);margin-top:2.25rem;padding-top:1.5rem}
+.eyebrow,small{color:var(--teal)}
+fieldset,figure{margin:1.35rem 0;min-width:0;padding:0;border:0}
+legend,figcaption,summary,table,footer,.note,label,.readout{font:normal .96rem/1.48 var(--sans)}
+legend{padding:0 0 .6rem;font-weight:650}
+figcaption,.note,footer{color:var(--aux);font-size:.91rem}
+input[type=radio]{opacity:0;width:1px;height:1px;position:absolute}
+fieldset>label{display:inline-flex;align-items:center;padding:.55em .75em;margin:.1em .15em .3em 0;border:1px solid var(--rule);color:var(--ink);cursor:pointer;border-radius:4px;font-size:.9rem;min-height:44px;font-weight:560}
+input:checked+label{background:var(--teal);color:var(--paper);border-color:var(--teal)}
+input:focus-visible+label,summary:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.panel{margin-top:.5rem;border-top:1px solid var(--teal);border-bottom:1px solid var(--rule);padding:.75rem 0 .25rem}
+.panel,.graph{display:none}
+#c:checked~.c,#a:checked~.a,#b:checked~.b{display:block}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:.43em .22em;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{font-weight:590}thead{color:var(--aux);font-size:.88em}
+tr:last-child td,tr:last-child th{border-bottom:0}
+strong,.good{color:var(--teal)}.bad{color:var(--rust)}
+.readout{margin:.6rem 0 .35rem}
+.graph{background:var(--box);border:1px solid var(--rule);margin-top:.45rem;align-items:center;grid-template-columns:55% 45%}
+#mean:checked~.graph,#pivot:checked~.graph,#both:checked~.graph{display:grid}
+svg{width:100%;display:block;overflow:visible}
+svg text{font:600 14px var(--sans);fill:var(--ink)}
+svg .leader{stroke:var(--aux);stroke-width:1.2;fill:none}
+svg .mark{stroke:var(--box);stroke-width:2}
+#pivot:checked~.graph .mid,#mean:checked~.graph .arc{display:none}
+.graph .readout{padding:.4rem 1rem .65rem .45rem}
+.graph .readout p{margin:.6em 0}
+.readout .coord{font-size:1.18rem;font-family:Georgia,serif}
+.law{background:var(--tint);padding:.9em 1em;margin:1.2em 0}
+.law p{margin:.2rem 0}.equation{font-size:1.11em;line-height:1.5}
+.derive{padding-top:.35rem}
+summary{cursor:pointer;color:var(--teal);font-weight:650}
+details+details{margin-top:.9em}pre{white-space:pre-wrap;font-size:1rem;line-height:1.46;padding:1em;background:var(--tint);border-radius:3px}code{font-size:.9em;overflow-wrap:anywhere}
+footer ol{padding-left:1.25em}footer li{padding:.35em 0}
+@media(max-width:620px){.graph{grid-template-columns:1fr}.graph svg{max-width:320px;margin:auto}.graph .readout{border-top:1px solid var(--rule);padding:.35rem .9rem .7rem;margin:0}label,fieldset>label,table{font-size:.85rem}fieldset>label{padding:.42em .6em}.law{padding:.75em}.equation{font-size:1em}}
+@media print{:root{color-scheme:light}body{font-size:12pt}main{max-width:none}fieldset>label,fieldset>legend{display:none}.graph,.law,table,h2{break-inside:avoid}h2{break-after:avoid}details>*{display:block}}
+</style></head>
+<body><main>
+<header><span>Exemplia gratia</span><span>Reaching · 01</span></header>
+<h1 id="radio">Where was his elbow?</h1>
+<p class="intro">A man sat in a car with his hand on the radio controls. If you know exactly where his hand was, how much does that tell you about his shoulder?</p>
+<p>Julian Faraway, Xudong Zhang and Don Chaffin measured the posture. Then they introduced errors into seven joint angles and tried to reconstruct his posture. They could put the hand back on the radio. In one experiment, doing so moved the estimated shoulder <em>farther</em> from where it had been.<sup><a href="#s1">1</a></sup></p>
+<fieldset><legend>Change the errors added to the angles</legend>
+<input type="radio" id="c" name="noise" checked><label for="c">Small, biased</label>
+<input type="radio" id="a" name="noise"><label for="a">Small, unbiased</label>
+<input type="radio" id="b" name="noise"><label for="b">Large, unbiased</label>
+<div class="panel c">
+<table aria-label="Median position error in millimetres, scheme C"><thead><tr><th>Median error</th><th>Before</th><th>Hand fixed</th></tr></thead><tbody>
+<tr><th scope="row">Sternum</th><td>8.9 mm</td><td class="bad">11.6 mm</td></tr>
+<tr><th scope="row">Shoulder</th><td>11.4 mm</td><td class="bad">16.3 mm</td></tr>
+<tr><th scope="row">Elbow</th><td>19.3 mm</td><td class="good">14.0 mm</td></tr>
+<tr><th scope="row">Hand</th><td>50.0 mm</td><td class="good">0 mm</td></tr></tbody></table>
+<p class="readout"><b>Scheme C.</b> Median error fell by 50 mm at the hand and rose by 4.9 mm at the shoulder.</p></div>
+<div class="panel a">
+<table aria-label="Median position error in millimetres, scheme A"><thead><tr><th>Median error</th><th>Before</th><th>Hand fixed</th></tr></thead><tbody>
+<tr><th scope="row">Sternum</th><td>6.2 mm</td><td class="good">4.5 mm</td></tr>
+<tr><th scope="row">Shoulder</th><td>8.8 mm</td><td class="good">5.5 mm</td></tr>
+<tr><th scope="row">Elbow</th><td>16.0 mm</td><td class="good">7.6 mm</td></tr>
+<tr><th scope="row">Hand</th><td>30.5 mm</td><td class="good">0 mm</td></tr></tbody></table>
+<p class="readout"><b>Scheme A.</b> Now the shoulder estimate improves too, by 3.3 mm in median error.</p></div>
+<div class="panel b">
+<table aria-label="Median position error in millimetres, scheme B"><thead><tr><th>Median error</th><th>Before</th><th>Hand fixed</th></tr></thead><tbody>
+<tr><th scope="row">Sternum</th><td>18.4 mm</td><td class="good">17.3 mm</td></tr>
+<tr><th scope="row">Shoulder</th><td>24.0 mm</td><td class="good">19.5 mm</td></tr>
+<tr><th scope="row">Elbow</th><td>51.7 mm</td><td class="good">23.6 mm</td></tr>
+<tr><th scope="row">Hand</th><td>96.8 mm</td><td class="good">0 mm</td></tr></tbody></table>
+<p class="readout"><b>Scheme B.</b> The hand error vanishes. The elbow error still has a median of 23.6 mm.</p></div>
+<p class="note">Each setting shows 100 simulations around the same measured posture. The authors varied the size and bias of the angle errors. Each cell is a median across trials.</p>
+</fieldset>
+<p>For a designer asking whether the driver can operate the radio, a hand that stops in midair is a conspicuous mistake. For someone studying the load on the shoulder, the less visible error may matter more.</p>
+<section id="elbow"><div class="eyebrow">A simpler experiment</div>
+<h2>Keep the wrist still.</h2>
+<p>Rest your hand on a table. With your shoulder roughly in place, move your elbow a little. Which measurements stayed the same?</p>
+<p>Imagine two rigid links. Fix the shoulder and wrist exactly. The elbow has to be on a sphere about the shoulder and on another about the wrist. Where the two spheres cut across each other, you have a circle. Faraway and Matthew Reed use the angle around it to specify what the hand position left undetermined.<sup><a href="#s2">2</a></sup></p>
+<p>Here are two invented observations in one common unit. The shoulder is at (0, 0, 0), the wrist at (3, 0, 0). The links measure 5 and 4. In one observation the elbow is at <b>A</b> = (3, 4, 0), in the other at <b>B</b> = (3, 0, 4).</p>
+<fieldset><legend>What should go halfway between A and B?</legend>
+<input type="radio" id="mean" name="question"><label for="mean">Mean position</label>
+<input type="radio" id="pivot" name="question"><label for="pivot">Half the turn</label>
+<input type="radio" id="both" name="question" checked><label for="both">Compare</label>
+<div class="graph">
+<svg viewBox="0 0 325 306" role="img" aria-label="End view of the elbow circle. A and B lie a quarter turn apart. The chord midpoint lies inside the circle. The midpoint of the short arc remains on the circle.">
+<circle cx="143" cy="158" r="110" fill="var(--tint)" stroke="var(--teal)" stroke-width="1.6"/>
+<path d="M143 48V158H253" stroke="var(--aux)" fill="none" stroke-dasharray="4 4"/>
+<path d="M143 158L221 80" stroke="var(--aux)" stroke-width="1" stroke-dasharray="3 4"/>
+<g class="arc"><path d="M143 48A110 110 0 0 1 253 158" fill="none" stroke="var(--teal)" stroke-width="4"/>
+<path class="leader" d="M221 80L245 55H281"/><text x="243" y="46" style="fill:var(--teal)">Turn</text>
+<circle class="mark" cx="220.782" cy="80.218" r="6.7" fill="var(--teal)"/></g>
+<g class="mid"><path d="M143 48L253 158" fill="none" stroke="var(--rust)" stroke-width="2.4"/>
+<path class="leader" d="M198 103H118L101 120"/><text x="60" y="136" style="fill:var(--rust)">Mean</text>
+<circle class="mark" cx="198" cy="103" r="6.7" fill="var(--rust)"/></g>
+<circle class="mark" cx="253" cy="158" r="6" fill="var(--ink)"/><circle class="mark" cx="143" cy="48" r="6" fill="var(--ink)"/>
+<text x="137" y="31">B</text><text x="266" y="163">A</text>
+<circle cx="143" cy="158" r="3.8" fill="var(--ink)"/>
+<text x="143" y="185" text-anchor="middle">Wrist</text>
+<text x="143" y="221" text-anchor="middle" style="font-weight:400;fill:var(--aux)">Radius 4</text>
+</svg>
+<div class="readout">
+<div class="mid"><b class="bad">Mean position</b><div class="coord">(3, 2, 2)</div>
+<p>The squared distances to the shoulder and wrist are <b>17 and 8</b>. Both links would have to shrink.</p></div>
+<div class="arc"><b class="good">Half the turn</b><div class="coord">(3, 2√2, 2√2)</div>
+<p>The squared distances are <b>25 and 16</b>. Turning 45° along this arc keeps both lengths.</p></div>
+</div></div>
+<p class="note">Look along the line through shoulder and wrist. Both project to the dot at the centre. Only the two lengths constrain this model. A person’s joint limits can rule out some of the circle.</p></fieldset>
+<p>Even a perfect camera would give you this problem. The mean tells you where the elbow marker was on average. The arm cannot put its elbow there.</p>
+</section>
+<section id="variance"><div class="eyebrow">What the arm tells us about variance</div>
+<h2>Why did both squares lose eight?</h2>
+<p>The links have different lengths. Yet 25 − 17 and 16 − 8 agree. The amount missing depends only on how far apart the two observations were.</p>
+<div class="law">
+<p>Write <i>m</i> for the midpoint of <i>A</i> and <i>B</i>. If both lie a distance <i>r</i> from a fixed point <i>c</i>, then</p>
+<p class="equation"><i>r</i>² − ‖<i>m</i> − <i>c</i>‖² = ¼ ‖<i>A</i> − <i>B</i>‖².</p>
+<p class="note">Here ‖<i>A</i> − <i>B</i>‖² = 4² + 4² = 32. Either end of the arm can play the part of <i>c</i>.</p>
+</div>
+<details><summary>Where did the quarter come from?</summary>
+<p>Draw the line from the centre of a sphere to the midpoint of a chord. It meets the chord at a right angle. The half-chord has length ‖<i>A</i> − <i>B</i>‖/2. Apply Pythagoras to either half. The factor ½ gets squared.</p></details>
+<p>Take a hundred readings instead. The same shortfall is the <em>average squared distance of the readings from their mean</em>, the sum of their three coordinate variances with divisor 100. Averages that fall inside the sphere tell you something about the spread of the movement.</p>
+<details><summary>Why it works for any number of readings</summary>
+<p>Write each position relative to <i>c</i> as the displacement from <i>c</i> to the mean plus the deviation from the mean. Square the length and average. The cross term vanishes because the deviations sum to zero. If every radius is <i>r</i>, the average squared length on the left is <i>r</i>².</p>
+<p>In particular, unequal shortfalls at the two ends cannot be explained by averaging alone under these assumptions. Check whether the anchors moved, the assumed lengths changed or the measurements were noisy. Agreement alone cannot verify the model.</p></details>
+</section>
+<section id="question"><div class="eyebrow">The return trip</div>
+<h2>What counts as an answer?</h2>
+<p>Ask for the mean marker and you owe a point whose double is <i>A</i> + <i>B</i>. Ask for a possible elbow and you owe a point together with evidence for both lengths. Ask for the <em>actual</em> elbow and the lengths alone leave you a whole circle of answers.</p>
+<p>This is where a dependent type earns its keep. In the accompanying Idriç example, <code>Answer question</code> depends on what was asked. Within <code>Pose reach</code>, the evidence depends on the selected arm, the anchors and the very point being offered.</p>
+<details><summary>Read the checked Idriç definitions</summary>
+<p class="note">Excerpts from Elbow.idric. The double star joins a proposed value to the evidence that depends on it. Refl works when calculation makes the two sides identical.</p>
+<pre><code>record Fits (reach : Reach) (elbow : Point) where
+  constructor BothLengths
+  upper_fits : squared_distance reach.shoulder elbow = reach.upper_arm × reach.upper_arm
+  lower_fits : squared_distance reach.wrist elbow = reach.forearm × reach.forearm
+
+Pose : Reach → Type
+Pose reach = (elbow : Point ** Fits reach elbow)
+
+data Question = MeanMarker Point Point | PossibleElbow Reach
+
+Answer : Question → Type
+Answer (MeanMarker first second) = (p : Point ** twice p = add_points first second)
+Answer (PossibleElbow reach) = Pose reach
+
+-- Certify the exact midpoint by doubling. No rounding and no division.
+mean_marker : Answer (MeanMarker (fst Elbow.first_pose) (fst Elbow.second_pose))
+mean_marker = (At 3 2 2 ** Refl)
+
+-- Even before testing the second length, the first equality is impossible.
+mean_cannot_fit : Fits Elbow.original_reach (fst Elbow.mean_marker) → Void
+mean_cannot_fit (BothLengths Refl _) impossible</code></pre>
+<p>The last declaration says that any claimed proof that the mean fits would imply a contradiction. The compiler verified this for these coordinates.</p></details>
+<details><summary>What would a change of interpretation have to carry with it?</summary>
+<p>Keep the shoulder at the origin and the elbow at <i>A</i>. Try a different arm and a different wrist placement. The shoulder-to-elbow length stays 5. Now the other squared distance has to equal the square of the proposed forearm length.</p>
+<table aria-label="Recheck the same elbow as the wrist and the arm change"><thead><tr><th>Wrist x</th><th>Forearm</th><th>Squared lengths</th><th>Fits?</th></tr></thead>
+<tbody><tr><td>3</td><td>4</td><td>16 = 16</td><td class="good">Yes</td></tr>
+<tr><td>6</td><td>4</td><td>25 ≠ 16</td><td class="bad">No</td></tr>
+<tr><td>3</td><td>5</td><td>16 ≠ 25</td><td class="bad">No</td></tr>
+<tr><td>6</td><td>5</td><td>25 = 25</td><td class="good">Yes</td></tr>
+<tr><td>7</td><td>5</td><td>32 ≠ 25</td><td class="bad">No</td></tr></tbody></table>
+<p>In the fourth row the point stays put, but the proof has to change. In the last row both edits were made and the result still fails. These are two different tests for a <a href="https://github.com/walnut-burgundy/reify/issues/18">coupled substitution</a>.</p>
+<p class="note">The Idriç program checks these invented whole-number cases, the exact mean and the impossibility of using it as the elbow here. The arc construction and general variance identity above are mathematical arguments. This page displays the results offline.</p></details>
+<p>Go back to the radio. Getting the hand onto the control can settle a question about contact. How the man distributed that movement among his joints is another observation you might still need to make.</p>
+</section>
+<footer id="sources"><small>Reading the experiments</small>
+<ol>
+<li id="s1">J. J. Faraway, X. Zhang and D. B. Chaffin, <a href="https://doi.org/10.1016/S0021-9290(99)00046-9">Rectifying postures reconstructed from joint angles to meet constraints</a> (1999), §3, Table 2, p. 735. One measured seated posture, three simulated patterns of angle error.</li>
+<li id="s2">J. Faraway and M. P. Reed, <a href="https://doi.org/10.1198/004017007000000281">Statistics for Digital Human Motion Modeling in Ergonomics</a> (2007), §4.1, Fig. 6. The circle and pivot angle come from this discussion. The coordinates, midpoint and variance calculation here are our example.</li>
+<li>J. J. Faraway, <a href="https://doi.org/10.4271/2000-01-2175">Modeling Reach Motions Using Functional Regression Analysis</a> (2000), discussion after Table 1. In that separate example the hand reconstructed from predicted angles missed by about 5 cm on average. He discusses several causes, including the nonlinearity of the map from angles to hand position. Our calculation averages Cartesian elbow coordinates.</li>
+</ol>
+</footer></main></body></html>

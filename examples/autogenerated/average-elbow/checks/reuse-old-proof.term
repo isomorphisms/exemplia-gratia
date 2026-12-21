@@ -1,0 +1,2 @@
+claim : Pose (Between (At 0 0 0) (At 6 0 0) 5 5)
+claim = first_pose

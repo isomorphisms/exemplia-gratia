@@ -1,0 +1,9 @@
+Point, squared distances to shoulder and wrist, fit
+first    25   16   fits
+second   25   16   fits
+mean     17   8   rejected
+Hold the first elbow fixed
+move wrist only     rejected
+change forearm only rejected
+change both (6,5)   fits
+change both (7,5)   rejected

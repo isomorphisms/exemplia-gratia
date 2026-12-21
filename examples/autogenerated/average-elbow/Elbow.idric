@@ -1,0 +1,116 @@
+module Elbow
+
+import Decidable.Equality
+
+-- One grid unit has the same length on every axis.
+record Point where
+  constructor At
+  x, y, z : Number
+
+record Reach where
+  constructor Between
+  shoulder, wrist : Point
+  upper_arm, forearm : Number
+
+squared_distance : Point → Point → Number
+
+-- A point acquires its meaning as an elbow relative to a particular reach.
+record Fits (reach : Reach) (elbow : Point) where
+  constructor BothLengths
+  upper_fits : squared_distance reach.shoulder elbow = reach.upper_arm × reach.upper_arm
+  lower_fits : squared_distance reach.wrist elbow = reach.forearm × reach.forearm
+
+Pose : Reach → Type
+Pose reach = (elbow : Point ** Fits reach elbow)
+
+-- Keep the measurement even if it fails. Only promote it with both witnesses.
+check_elbow : (reach : Reach) → (elbow : Point) → Maybe (Fits reach elbow)
+check_elbow reach elbow =
+  case decEq (squared_distance reach.shoulder elbow) (reach.upper_arm × reach.upper_arm) of
+    No _ ⇒ Nothing
+    Yes upper ⇒ case decEq (squared_distance reach.wrist elbow) (reach.forearm × reach.forearm) of
+      No _ ⇒ Nothing
+      Yes lower ⇒ Just (BothLengths upper lower)
+
+change_reach : {original : Reach} → (revised : Reach) → Pose original → Maybe (Pose revised)
+change_reach revised (elbow ** _) = case check_elbow revised elbow of
+  Just evidence ⇒ Just (elbow ** evidence)
+  Nothing ⇒ Nothing
+
+-- Distances on a whole-number grid. Subtract in both orders to avoid truncation.
+squared_gap : Number → Number → Number
+squared_gap first second =
+  let gap = minus first second + minus second first in gap × gap
+
+squared_distance start finish =
+  squared_gap start.x finish.x + squared_gap start.y finish.y + squared_gap start.z finish.z
+
+-- A motion capture analyst and an animator ask different questions of the same pair.
+twice : Point → Point
+twice (At x y z) = At (x + x) (y + y) (z + z)
+
+add_points : Point → Point → Point
+add_points a b = At (a.x + b.x) (a.y + b.y) (a.z + b.z)
+
+data Question = MeanMarker Point Point | PossibleElbow Reach
+
+Answer : Question → Type
+Answer (MeanMarker first second) = (p : Point ** twice p = add_points first second)
+Answer (PossibleElbow reach) = Pose reach
+
+-- Two observations, the same arm and the same target.
+original_reach : Reach
+original_reach = Between (At 0 0 0) (At 3 0 0) 5 4
+
+first_pose : Answer (PossibleElbow Elbow.original_reach)
+first_pose = (At 3 4 0 ** BothLengths Refl Refl)
+
+second_pose : Answer (PossibleElbow Elbow.original_reach)
+second_pose = (At 3 0 4 ** BothLengths Refl Refl)
+
+-- Certify the exact midpoint by doubling. No rounding and no division.
+mean_marker : Answer (MeanMarker (fst Elbow.first_pose) (fst Elbow.second_pose))
+mean_marker = (At 3 2 2 ** Refl)
+
+-- Even before testing the second length, the first equality is impossible.
+mean_cannot_fit : Fits Elbow.original_reach (fst Elbow.mean_marker) → Void
+mean_cannot_fit (BothLengths Refl _) impossible
+
+-- The common squared shortfall is 8 here. Write the equalities additively
+-- so that no clipping of negative numbers can produce a false equality.
+upper_shortfall : squared_distance Elbow.original_reach.shoulder (fst Elbow.mean_marker) + 8
+                 = Elbow.original_reach.upper_arm × Elbow.original_reach.upper_arm
+upper_shortfall = Refl
+
+lower_shortfall : squared_distance Elbow.original_reach.wrist (fst Elbow.mean_marker) + 8
+                 = Elbow.original_reach.forearm × Elbow.original_reach.forearm
+lower_shortfall = Refl
+
+separation_squared : squared_distance (fst Elbow.first_pose) (fst Elbow.second_pose) = 32
+separation_squared = Refl
+
+-- A second arm and target share the first elbow.
+revised_pose : Pose (Between (At 0 0 0) (At 6 0 0) 5 5)
+revised_pose = (At 3 4 0 ** BothLengths Refl Refl)
+
+verdict : Maybe a → Text
+verdict Nothing = "rejected"
+verdict (Just _) = "fits"
+
+observe : Text → Reach → Point → IO ()
+observe name reach point =
+  putStrLn (name ++ "   " ++ show (squared_distance reach.shoulder point)
+            ++ "   " ++ show (squared_distance reach.wrist point)
+            ++ "   " ++ verdict (check_elbow reach point))
+
+main : IO ()
+main = do
+  putStrLn "Point, squared distances to shoulder and wrist, fit"
+  observe "first " original_reach (fst first_pose)
+  observe "second" original_reach (fst second_pose)
+  observe "mean  " original_reach (fst mean_marker)
+  putStrLn "Hold the first elbow fixed"
+  putStrLn ("move wrist only     " ++ verdict (change_reach (Between (At 0 0 0) (At 6 0 0) 5 4) first_pose))
+  putStrLn ("change forearm only " ++ verdict (change_reach (Between (At 0 0 0) (At 3 0 0) 5 5) first_pose))
+  putStrLn ("change both (6,5)   " ++ verdict (change_reach (Between (At 0 0 0) (At 6 0 0) 5 5) first_pose))
+  putStrLn ("change both (7,5)   " ++ verdict (change_reach (Between (At 0 0 0) (At 7 0 0) 5 5) first_pose))

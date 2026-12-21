@@ -1,0 +1,19 @@
+1/1: Building Elbow (Elbow.idric)
+Error: While processing right hand side of claim. When unifying:
+    Fits (Between (At 0 0 0) (At 7 0 0) 5 5) (At 3 4 0)
+and:
+    Fits (Between (At 0 0 0) (At 7 0 0) 5 5) (At 3 4 0)
+When unifying:
+    S (plus 4 (mult 4 ((Between (At 0 0 0) (At 7 0 0) 5 5) .forearm)))
+and:
+    S (plus (plus (plus (plus 3 (minus ((At 3 4 0) .x) (((Between (At 0 0 0) (At 7 0 0) 5 5) .wrist) .x))) (mult (plus 3 (minus ((At 3 4 0) .x) (((Between (At 0 0 0) (At 7 0 0) 5 5) .wrist) .x))) (minus (((Between (At 0 0 0) (At 7 0 0) 5 5) .wrist) .x) ((At 3 4 0) .x) + minus ((At 3 4 0) .x) (((Between (At 0 0 0) (At 7 0 0) 5 5) .wrist) .x)))) (squared_gap (((Between (At 0 0 0) (At 7 0 0) 5 5) .wrist) .y) ((At 3 4 0) .y))) (squared_gap (((Between (At 0 0 0) (At 7 0 0) 5 5) .wrist) .z) ((At 3 4 0) .z)))
+Mismatch between: 0 and S (plus (plus 2 (mult 1 (minus (((Between (At 0 0 0) (At 7 0 0) 5 5) .wrist) .y) ((At 3 4 0) .y) + minus ((At 3 4 0) .y) (((Between (At 0 0 0) (At 7 0 0) 5 5) .wrist) .y)))) (squared_gap (((Between (At 0 0 0) (At 7 0 0) 5 5) .wrist) .z) ((At 3 4 0) .z))).
+
+Elbow:119:26--119:30
+ 115 |   putStrLn ("change both (6,5)   " ++ verdict (change_reach (Between (At 0 0 0) (At 6 0 0) 5 5) first_pose))
+ 116 |   putStrLn ("change both (7,5)   " ++ verdict (change_reach (Between (At 0 0 0) (At 7 0 0) 5 5) first_pose))
+ 117 |
+ 118 | claim : Fits (Between (At 0 0 0) (At 7 0 0) 5 5) (At 3 4 0)
+ 119 | claim = BothLengths Refl Refl
+                                ^^^^
+

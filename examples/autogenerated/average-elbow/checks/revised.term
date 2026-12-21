@@ -1,0 +1,2 @@
+claim : Fits (Between (At 0 0 0) (At 6 0 0) 5 5) (At 3 4 0)
+claim = BothLengths Refl Refl

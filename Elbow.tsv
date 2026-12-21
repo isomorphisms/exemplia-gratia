@@ -1,0 +1,5 @@
+anchor	concept	role	operation	limit	source_location	source_url
+radio	constraints	source	Compare reconstructed joint errors before and after requiring contact with a radio control.	One measured seated posture and simulated perturbations.	Faraway, Zhang and Chaffin §3 Table 2	https://doi.org/10.1016/S0021-9290(99)00046-9
+elbow	parameters	source	Use a pivot angle for the elbow given both endpoints and link lengths.	Requires a nondegenerate circle. Real joint mobility can restrict it.	Faraway and Reed §4.1 Figure 6	https://doi.org/10.1198/004017007000000281
+variance	variance	interpretation	Read the squared radial shortfall of the mean as the mean squared spread of markers.	Requires a common centre and fixed radius.	Derivation in Elbow.html using Faraway and Reed Figure 6	https://doi.org/10.1198/004017007000000281
+question	dependent types	interpretation	Retain coordinates and recheck the required equalities for a revised arm.	An exact integer witness cannot tell us the man's observed posture.	Elbow.idric with a change of interpretation as in reify issue 18	https://github.com/walnut-burgundy/reify/issues/18

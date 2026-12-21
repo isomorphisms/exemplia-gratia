@@ -1,0 +1,6 @@
+EDRIC_ONE_STEP	1
+source_sha256	db051e40affe4ad422254ff609fc7712863b956ea1f71d15713c463b322e1cb6
+compiler_head	isomorphisms/Idric	2bce7677f513d711875e978bd6f5ad28b9e54d58
+core_typecheck	PASS
+representation	idris2-anf-show-0.8.0
+body_sha256	bb991552c90226794d2efd81e454febca1f118570a0d847d794107f1235059c4

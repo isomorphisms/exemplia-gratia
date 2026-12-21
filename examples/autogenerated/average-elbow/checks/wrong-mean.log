@@ -1,0 +1,19 @@
+1/1: Building Elbow (Elbow.idric)
+Error: While processing right hand side of claim. When unifying:
+    Fits original_reach (fst mean_marker)
+and:
+    Fits original_reach (fst mean_marker)
+When unifying:
+    S (plus 4 (mult 4 (original_reach .upper_arm)))
+and:
+    S (plus (plus (plus 2 (mult 2 (minus ((original_reach .shoulder) .x) ((fst mean_marker) .x) + minus ((fst mean_marker) .x) ((original_reach .shoulder) .x)))) (squared_gap ((original_reach .shoulder) .y) ((fst mean_marker) .y))) (squared_gap ((original_reach .shoulder) .z) ((fst mean_marker) .z)))
+Mismatch between: S (plus 2 (mult 1 (original_reach .upper_arm))) and 0.
+
+Elbow:119:21--119:25
+ 115 |   putStrLn ("change both (6,5)   " ++ verdict (change_reach (Between (At 0 0 0) (At 6 0 0) 5 5) first_pose))
+ 116 |   putStrLn ("change both (7,5)   " ++ verdict (change_reach (Between (At 0 0 0) (At 7 0 0) 5 5) first_pose))
+ 117 |
+ 118 | claim : Fits Elbow.original_reach (fst Elbow.mean_marker)
+ 119 | claim = BothLengths Refl Refl
+                           ^^^^
+

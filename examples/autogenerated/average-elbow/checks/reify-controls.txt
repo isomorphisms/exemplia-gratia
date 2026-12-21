@@ -1,0 +1,19 @@
+Original
+coupled substitution regression: pass
+Second replacement removed
+--- original
++++ one-replacement
+@@ -17,8 +17,7 @@
+   if contains left_from text AND contains right_from text
+     then Just
+       (text
+-        |> replace left_from left_to
+-        |> replace right_from right_to)
++        |> replace left_from left_to)
+     otherwise Nothing
+ 
+ -- Both source words are checked before either replacement becomes a result:
+coupled substitution regression: pass
+e25d36d0d9893a490b9ecee7e276c2f297e43ce58d5ee7b3d4186aa9a843cbe0  coupled-substitution.idric
+77adacaf13486f082b8579ec116d5a00a5487fe5b441ff6c318b3edb077dca6f  one.idric
+5ca4bdd75bfe83b6d5dcd085007550fdde8dc534168326a577fa1e18301de7b8  test.sh

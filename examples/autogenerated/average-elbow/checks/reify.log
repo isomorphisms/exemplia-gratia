@@ -1,0 +1,12 @@
+1/1: Building coupled-substitution (coupled-substitution.idric)
+Error: Couldn't parse any alternatives:
+1: Expected dot+identifier.
+
+coupled-substitution:5:4--5:5
+ 1 | -- Idriç sketch: two substitutions that can only be applied together.
+ 2 | -- This is intentionally tiny and does not commit the project to final syntax.
+ 3 |
+ 4 | data Substitution : Type where
+ 5 |   (↦) : Text → Text → Substitution
+        ^
+... (1 others)

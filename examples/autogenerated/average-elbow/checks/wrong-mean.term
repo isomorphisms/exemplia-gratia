@@ -1,0 +1,2 @@
+claim : Fits Elbow.original_reach (fst Elbow.mean_marker)
+claim = BothLengths Refl Refl
