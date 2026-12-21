@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 720 478" width="720" height="478" role="img" aria-labelledby="title desc">
+  <title id="title">How a descending web can walk uphill</title>
+  <desc id="desc">Two front views, with the same machine left and right. The straight
+  guide roll rises to the right. A dashed mark across the descending web meets
+  the roll at its right edge first. A rising web meets it at its left edge first.
+  With low wrap and adequate grip the web tends to steer to that first edge.
+  Teal arrows show feed and orange arrows show the separate lateral tendency.</desc>
+  <defs>
+    <linearGradient id="metal" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#b7c6c8"/>
+      <stop offset=".27" stop-color="#f6faf7"/>
+      <stop offset=".68" stop-color="#d6e0de"/>
+      <stop offset="1" stop-color="#9db1b6"/>
+    </linearGradient>
+    <pattern id="warp" width="11" height="11" patternUnits="userSpaceOnUse">
+      <path d="M5 0v11" stroke="#006d69" stroke-opacity=".12" stroke-width="1.5"/>
+    </pattern>
+    <!-- In elevation the roll axis rises 14 units per 100 across the machine. -->
+    <g id="roll" transform="rotate(-7.96961 180 212)" stroke="#152f3a" stroke-width="2">
+      <rect x="25" y="204" width="310" height="16" rx="2" fill="url(#metal)"/>
+      <rect x="49" y="191" width="262" height="42" rx="4" fill="url(#metal)"/>
+      <path d="M57 192v40m246 0v-40" opacity=".7"/>
+      <path d="M17 212H343" stroke-width="1.5" stroke-dasharray="15 5 3 5"/>
+    </g>
+    <path id="sheet" d="M80 69H280V198L80 226Z"/>
+    <g id="infeed">
+      <use xlink:href="#sheet" fill="#c7e5df" fill-opacity=".76"/>
+      <use xlink:href="#sheet" fill="url(#warp)"/>
+      <path d="M80 69V226L280 198V69" stroke="#006d69" stroke-width="2.5" fill="none"/>
+      <path d="M180 87v73" fill="none" stroke="#006d69" stroke-width="7"/>
+      <path d="M166 151h28l-14 23Z" fill="#006d69"/>
+      <path d="M80 198H280" stroke="#bd4b21" stroke-width="3.5" stroke-dasharray="9 6"/>
+      <path d="M280 198v73l-21 21H235" stroke="#bd4b21" stroke-width="2.5" fill="none"/>
+      <circle cx="280" cy="198" r="8" fill="#bd4b21" stroke="#f8f6ef" stroke-width="3"/>
+    </g>
+    <g id="walk" fill="#bd4b21">
+      <path d="M0 -3H48V-11L66 0 48 11V3H0Z"/>
+    </g>
+  </defs>
+  <rect width="720" height="478" fill="#f8f6ef" rx="10"/>
+  <path d="M360 23V412M25 427H695" stroke="#bdcbc6" stroke-width="1.5"/>
+  <use xlink:href="#roll"/>
+  <use xlink:href="#roll" x="360"/>
+  <use xlink:href="#infeed"/>
+  <use xlink:href="#infeed" transform="rotate(180 360 212)"/>
+  <use xlink:href="#walk" transform="translate(229 391)"/>
+  <use xlink:href="#walk" transform="translate(491 391) rotate(180)"/>
+  <g fill="#152f3a" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <g font-size="29" font-weight="700">
+      <text x="180" y="44">Downward feed</text>
+      <text x="540" y="44">Upward feed</text>
+    </g>
+    <g fill="#bd4b21" font-size="25" font-weight="600">
+      <text x="151" y="300">First contact</text>
+      <text x="569" y="140">First contact</text>
+    </g>
+    <g fill="#a83e18" font-size="28" font-weight="700">
+      <text x="143" y="400">Walks right</text>
+      <text x="577" y="400">Walks left</text>
+    </g>
+    <text x="360" y="460" font-size="22">Low wrap  ·  Good grip  ·  Tilt exaggerated</text>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="720" height="450" viewBox="0 0 720 450" role="img" aria-labelledby="title desc">
+  <title id="title">The same edge readings on a straight and a bowed trade line</title>
+  <desc id="desc">The felt travels up the page. At the moment the two outside sensors see the orange line, the centre sensor on the right has already seen it two milliseconds ago. All the grid cells retain their original areas.</desc>
+  <defs>
+    <clipPath id="span"><rect x="60" y="75" width="240" height="225"/></clipPath>
+    <g id="cloth">
+      <rect x="60" y="75" width="240" height="225" fill="#dbece6"/>
+      <path d="M100 75v225m40 0V75m40 0v225m40 0V75m40 0v225" stroke="#618e8a" fill="none" stroke-width="1.4"/>
+      <path d="M60 75v225m240 0V75" fill="none" stroke="#006d69" stroke-width="3"/>
+      <path d="M25 214v-60m-10 12 10-15 10 15" stroke="#006d69" stroke-width="5" fill="none"/>
+    </g>
+    <path id="bow" d="M60 0Q180 -96 300 0" fill="none"/>
+    <g id="row">
+      <path d="M36 210H324" stroke="#152f3a" stroke-width="2" stroke-dasharray="5 5"/>
+      <g fill="#f8f6ef" stroke="#152f3a" stroke-width="3">
+        <circle cx="60" cy="210" r="10"/><circle cx="180" cy="210" r="10"/><circle cx="300" cy="210" r="10"/>
+      </g>
+      <g fill="#bd4b21"><circle cx="60" cy="210" r="5"/><circle cx="300" cy="210" r="5"/></g>
+    </g>
+  </defs>
+  <rect width="720" height="450" fill="#f8f6ef" rx="10"/>
+  <path d="M360 24V360M25 370H695" stroke="#bdcbc6" stroke-width="1.5"/>
+  <use xlink:href="#cloth"/>
+  <path d="M60 90h240M60 130h240M60 170h240M60 250h240M60 290h240" stroke="#618e8a" stroke-width="1.4"/>
+  <path d="M60 210h240" stroke="#bd4b21" stroke-width="7"/>
+  <use xlink:href="#row"/>
+  <circle cx="180" cy="210" r="5" fill="#bd4b21"/>
+  <g transform="translate(360)">
+    <use xlink:href="#cloth"/>
+    <g clip-path="url(#span)" stroke="#618e8a" stroke-width="1.4">
+      <use xlink:href="#bow" y="90"/><use xlink:href="#bow" y="130"/>
+      <use xlink:href="#bow" y="170"/><use xlink:href="#bow" y="250"/>
+      <use xlink:href="#bow" y="290"/><use xlink:href="#bow" y="330"/>
+      <use xlink:href="#bow" y="210" stroke="#bd4b21" stroke-width="7"/>
+    </g>
+    <use xlink:href="#row"/>
+  </g>
+  <g fill="#152f3a" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <g font-size="29" font-weight="700">
+      <text x="180" y="45">Straight line</text><text x="540" y="45">Bowed line</text>
+    </g>
+    <g font-size="24" font-weight="700">
+      <text x="60" y="342">0 ms</text><text x="180" y="342">0 ms</text><text x="300" y="342">0 ms</text>
+      <text x="420" y="342">0 ms</text><text x="540" y="342" fill="#a83e18">−2 ms</text><text x="660" y="342">0 ms</text>
+    </g>
+    <g font-size="23">
+      <text x="360" y="403">Felt moving up at 10 m/s · Fixed sensor row</text>
+      <text x="360" y="434">Orange marks travel with the felt</text>
+    </g>
+  </g>
+</svg>

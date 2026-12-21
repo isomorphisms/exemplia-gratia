@@ -1,5 +1,13 @@
 # Exemplia gratia
 
+## [Can a belt walk uphill?](industrial/README.md)
+
+A web travels straight down to a roller whose right end is a little higher. Which way does it walk? Leave the roller alone and feed the web from below. [Compare the two approaches](industrial/README.md#the-high-end-of-a-straight-roll).
+
+On a paper machine, [three sensors time the passage of a painted line](industrial/README.md#when-both-edges-agree). Two of them can agree to the millisecond while the middle of the line is 20 mm ahead. What became of the area form printed on the fabric?
+
+[One gripper on a packaging chain](industrial/returns.md#the-gripper-and-the-tooth) · [A spider gear in the quaternion sphere](industrial/returns.md#the-clifford-torus-in-the-differential) · [Industrial index](industrial/uses.tsv)
+
 ## [51 applications from differential equations books](differential-equations/README.md)
 
 Take equal amounts of water from two opposite buckets of a wheel and pour them into another opposite pair. The centre of mass stays put. Will the redistribution still be invisible to the axle **after the wheel starts turning**? [Which changes stay hidden, and why?](differential-equations/records.md#water-hidden-from-a-wheel-axle)

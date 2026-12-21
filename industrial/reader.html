@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a belt walk uphill? · Exemplia gratia</title>
+<style>
+:root{color-scheme:light dark;--paper:#fcfbf7;--ink:#152f3a;--green:#006d69;--red:#a73d18;--line:#c5d2cc;--tint:#e5f1ec;--grain:#9fbdb6}
+@media(prefers-color-scheme:dark){:root{--paper:#111e23;--ink:#e6efeb;--green:#7dded1;--red:#ffac82;--line:#395052;--tint:#1c3437;--grain:#43706a}}
+*{box-sizing:border-box}
+body{max-width:46rem;margin:auto;padding:1.3rem clamp(1rem,4vw,2.5rem) 4rem;background:var(--paper);color:var(--ink);font:1.15rem/1.53 Georgia,serif}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:.15em}
+header,nav,h1+p,table,section,footer{font:1rem/1.45 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--green);padding-bottom:.55rem;color:var(--green)}
+header b{font:italic 700 1.2rem Georgia,serif}
+header span,section h3{font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+nav{display:flex;gap:.3rem 1.3rem;flex-wrap:wrap;font-size:.9rem;margin:.8rem 0 2rem}
+nav a{padding:.45rem 0}
+h1,h2{line-height:1.08;text-wrap:balance;letter-spacing:-.025em;scroll-margin:1rem}
+h1{font-size:clamp(2.5rem,7.8vw,4.2rem);margin:0 0 .8rem}
+h1:not(:first-child){margin-top:3rem;border-top:2px solid var(--green);padding-top:2rem}
+h1+p{font-size:.86rem}
+h2{font-size:clamp(1.6rem,4.8vw,2.05rem);margin:2.3rem 0 .75rem}
+p{margin:.85rem 0}
+li{margin-block:.55rem}
+p:has(>strong:only-child){color:var(--green)}
+table{border-collapse:collapse;width:100%;font-size:.91rem;font-variant-numeric:tabular-nums;margin:1.4rem 0}
+td,th{padding:.55rem .4rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--tint);color:var(--green)}
+img,svg{display:block;width:100%;height:auto}
+img{margin:1.5rem 0}
+section{margin:1.5rem 0;border-block:1px solid var(--line);padding:1.1rem 0;break-inside:avoid}
+section h3{margin:0 0 .8rem;color:var(--green)}
+section svg{max-width:31rem;margin:auto}
+section label{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;font-size:.95rem}
+section output{font-variant-numeric:tabular-nums;font-weight:650;color:var(--red)}
+section input{display:block;accent-color:var(--green);width:100%;min-height:2.75rem;margin:0}
+.readings{display:flex;justify-content:space-around;margin:.5rem auto 1rem;max-width:31rem;font-size:.88rem;font-variant-numeric:tabular-nums;text-align:center}
+.readings b{display:block;color:var(--red)}
+.note{min-height:2.6rem;font-size:.9rem;line-height:1.4}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.88rem}
+@media(max-width:480px){body{font-size:1.07rem}td,th{padding:.4rem .25rem}table{font-size:.82rem}header span{font-size:.65rem}nav{gap:.2rem 1rem;margin-bottom:1rem}section label{font-size:.88rem}}
+@media print{section,table,img{break-inside:avoid}input,nav{display:none!important}body{font-size:11pt}}
+</style>
+</head>
+<body>
+<header><b>Exemplia gratia</b><span>Industrial topology</span></header>
+<nav aria-label="Contents">
+<a href="#the-high-end-of-a-straight-roll">Steering</a>
+<a href="#when-both-edges-agree">Press felt</a>
+<a href="#the-gripper-and-the-tooth">Gripper chain</a>
+<a href="#one-marked-spider-tooth">Differential</a>
+<a href="#the-clifford-torus-in-the-differential">Quaternions</a>
+</nav>
+<main>
+$body$
+</main>
+<footer><a href="#can-a-belt-walk-uphill">Back to the first roller ↑</a> · Reading and experiments work offline. References open online.</footer>
+
+<template id="felt-model">
+<section aria-labelledby="felt-label">
+<h3 id="felt-label">Press felt · 10 mm per millisecond</h3>
+<svg viewBox="0 0 360 210" role="img" aria-label="The moving grid at the moment the left sensor sees the trade line. The three rings are fixed sensors.">
+<defs><clipPath id="frame"><rect x="42" y="9" width="276" height="192"/></clipPath></defs>
+<rect x="42" y="9" width="276" height="192" fill="var(--tint)"/>
+<path d="M42 9v192M318 9v192M19 137V75m-9 10 9-13 9 13" fill="none" stroke="var(--green)" stroke-width="2.5"/>
+<path d="M88 9v192M134 9v192M180 9v192M226 9v192M272 9v192" stroke="var(--grain)"/>
+<g clip-path="url(#frame)" fill="none">
+<path id="grid" stroke="var(--grain)"/>
+<path id="stripe" stroke="var(--red)" stroke-width="4.5"/>
+</g>
+<g fill="var(--paper)" stroke="var(--ink)" stroke-width="1.8">
+<path d="M31 105H329" stroke-dasharray="4 5"/>
+<circle cx="42" cy="105" r="7"/><circle cx="180" cy="105" r="7"/><circle cx="318" cy="105" r="7"/>
+</g>
+<g fill="var(--red)"><circle cx="42" cy="105" r="3.5"/><circle id="middle-hit" cx="180" cy="105" r="3.5"/><circle id="right-hit" cx="318" cy="105" r="3.5"/></g>
+</svg>
+<div class="readings" aria-live="polite"><span>Left<b>0 ms</b></span><span>Middle<b id="middle-time"></b></span><span>Right<b id="right-time"></b></span></div>
+<label for="skew">Right edge lead over left <output id="skew-value" for="skew"></output></label>
+<input id="skew" type="range" min="-20" max="20" value="0" step="2">
+<label for="bow">Middle lead over chord <output id="bow-value" for="bow"></output></label>
+<input id="bow" type="range" min="-20" max="20" value="20">
+<div class="note">The felt travels up. The rings stay put. A negative time means the stripe passed that sensor earlier. Every grid cell keeps its area.</div>
+</section>
+</template>
+
+<template id="gear-model">
+<section aria-labelledby="gear-label">
+<h3 id="gear-label">Axle marks · Right shaft fixed</h3>
+<svg viewBox="0 0 360 90" role="img" aria-label="Four separate angle dials. Each dot starts at twelve. Spider phase is relative to its carrier."></svg>
+<div class="readings">
+<span>Left<b id="left-phase"></b></span><span>Right<b>0</b></span><span>Carrier<b id="carrier-phase"></b></span><span>Spider<b id="spider-phase"></b></span>
+</div>
+<label for="turns">Left shaft turns <output id="turn-count" for="turns"></output></label>
+<input id="turns" type="range" min="0" max="20" value="1">
+<div class="note" aria-live="polite" id="return-note"></div>
+</section>
+</template>
+<script>
+(function(){
+  const find = id => document.getElementById(id);
+  const insert = (template,after) => after.after(find(template).content.cloneNode(true));
+  const format = value => String(value).replace('-', '−');
+  const listen = (id,callback) => find(id).addEventListener('input',callback);
+
+  const felt_image = document.querySelector('#when-both-edges-agree ~ p img').parentElement;
+  insert('felt-model',felt_image);
+  felt_image.hidden = true;
+  function update_felt(){
+    const right = Number(find('skew').value), bow = Number(find('bow').value);
+    const middle = right / 2 + bow;
+    // Lead at fractional width u is right*u + 4*bow*u*(1-u).
+    const curve = y => 'M42 '+y+' Q180 '+(y-2*(right/2+2*bow))+' 318 '+(y-2*right);
+    find('grid').setAttribute('d',[-4,-3,-2,-1,1,2,3,4].map(i=>curve(105+i*46)).join(' '));
+    find('stripe').setAttribute('d',curve(105));
+    find('middle-hit').style.display = middle ? 'none' : '';
+    find('right-hit').style.display = right ? 'none' : '';
+    find('middle-time').textContent = format(-middle/10)+' ms';
+    find('right-time').textContent = format(-right/10)+' ms';
+    find('skew-value').textContent = format(right)+' mm';
+    find('bow-value').textContent = format(bow)+' mm';
+  }
+  listen('skew',update_felt);
+  listen('bow',update_felt);
+  update_felt();
+
+  const gear_table = document.querySelector('#one-marked-spider-tooth ~ table');
+  insert('gear-model',gear_table);
+  const dials = document.querySelector('section[aria-labelledby="gear-label"] svg');
+  function update_gears(){
+    const n = Number(find('turns').value);
+    // Count tenths of a turn so all phase comparisons are exact.
+    const angles = [10*n,0,5*n,-8*n];
+    dials.innerHTML = angles.map((angle,index) =>
+      '<g transform="translate('+(45+90*index)+' 45)">'+
+      '<circle r="34" fill="var(--tint)" stroke="var(--green)" stroke-width="1.5"/>'+
+      '<path d="M0 -41v8" stroke="var(--ink)" stroke-width="2"/>'+
+      '<g transform="rotate('+(angle%10*36)+')"><path d="M0 0V-25" stroke="var(--red)" stroke-width="2"/>'+
+      '<circle cy="-25" r="5" fill="var(--red)"/></g><circle r="2" fill="var(--ink)"/></g>'
+    ).join('');
+    find('turn-count').textContent = n;
+    find('left-phase').textContent = n;
+    find('carrier-phase').textContent = format(n/2);
+    find('spider-phase').textContent = format(-8*n/10);
+    find('return-note').textContent = n===0 ? 'All marks start at twelve. Read spider turns relative to the carrier.' :
+      n%10===0 ? 'All marks are home. The continuous quaternion lift ends at '+(n===10?'−q.':'q.') :
+      n%5===0 ? 'The spider tooth is home relative to its carrier. The carrier is half a turn away.' :
+      n%2===0 ? 'Both shafts and the carrier are home. The marked spider tooth has moved.' :
+      'Both axle dots are home. The carrier dot is opposite and the spider tooth has moved.';
+  }
+  listen('turns',update_gears);
+  update_gears();
+})();
+</script>
+</body>
+</html>
