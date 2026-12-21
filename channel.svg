@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 598" width="660" height="598" role="img" aria-labelledby="title desc">
+<title id="title">How a measuring section becomes a second loop</title>
+<desc id="desc">The channel has been unrolled. A horizontal blue circuit exits the right edge and reappears on the left. An orange measuring section runs up from one coast to the other. It continues through the reflected copy to close on the lower coast.</desc>
+<defs>
+ <pattern id="mirror" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+  <rect width="14" height="14" fill="#f1ede3"/>
+  <line x1="0" y1="0" x2="0" y2="14" stroke="#e2dcce" stroke-width="3"/>
+ </pattern>
+</defs>
+<rect width="660" height="598" fill="#fcfbf5" rx="12"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#193b41">
+ <text x="33" y="42" font-size="24" font-weight="bold">A circuit and a section</text>
+ <text x="33" y="75" font-size="18">The left and right edges meet at sea.</text>
+ <path d="M57 123H603V300H57Z" fill="url(#mirror)"/>
+ <path d="M57 300H603V477H57Z" fill="#e0f1ef"/>
+ <path d="M57 123V477M603 123V477" fill="none" stroke="#65888b" stroke-width="2.5" stroke-dasharray="6 6"/>
+ <path d="M57 123H603M57 300H603M57 477H603" fill="none" stroke="#234046" stroke-width="3.5"/>
+ <g font-size="17" font-weight="bold">
+ <text x="68" y="152">South coast</text>
+ <text x="68" y="290">North coast</text>
+ <text x="68" y="468">South coast</text></g>
+ <text x="73" y="206" fill="#5e5246" font-size="22">Reflected strip</text>
+ <text x="73" y="341" font-size="22">Ocean channel</text>
+ <path d="M58 388H603" fill="none" stroke="#00656f" stroke-width="5"/>
+ <path d="M58 378l17 10-17 10M288 378l17 10-17 10M586 378l17 10-17 10" fill="#00656f"/>
+ <text x="75" y="419" style="fill:#00656f" font-weight="bold" font-size="19">Around Antarctica</text>
+ <path d="M378 477V300" fill="none" stroke="#b0471b" stroke-width="5"/>
+ <path d="M378 300V123" fill="none" stroke="#b0471b" stroke-width="5" stroke-dasharray="9 5"/>
+ <path d="M367 354l11-18 11 18M367 206l11-18 11 18" fill="#b0471b"/>
+ <g fill="#b0471b" font-weight="bold" font-size="18">
+ <text x="400" y="344">Measuring</text><text x="400" y="368">section</text>
+ <text x="400" y="205">Return through</text><text x="400" y="229">the copy</text>
+ <circle cx="378" cy="477" r="7"/><circle cx="378" cy="123" r="7"/>
+ </g>
+ <circle cx="378" cy="388" r="6" fill="#193b41" stroke="white" stroke-width="2"/>
+ <g font-size="18"><text x="33" y="525">The orange endpoints coincide on the double.</text>
+ <text x="33" y="554">Only the solid part of the section lies in the ocean.</text></g>
+</g></svg>
