@@ -1,0 +1,81 @@
+module PressureLoop
+
+import Decidable.Equality
+import Data.Nat
+
+-- Eastward distance along a single latitude at one depth.
+-- Width is a positive number of kilometres. North is positive.
+record Band where
+  constructor Across
+  width_km : Number
+  mean_cm_per_s : Integer
+  {auto positive_width : IsSucc width_km}
+
+record Profile where
+  constructor Measured
+  first : Band
+  rest : List Band
+
+data Route = WetCircle | BetweenRockFaces
+
+scaled_pressure_change : Profile → Integer
+
+-- Re-identifying the endpoints changes which answers can be given.
+Requirement : Route → Profile → Type
+Requirement WetCircle profile = (scaled_pressure_change profile = 0)
+Requirement BetweenRockFaces profile =
+  (east_minus_west : Integer ** east_minus_west = scaled_pressure_change profile)
+
+test_profile : (route : Route) → (profile : Profile) → Dec (Requirement route profile)
+test_profile WetCircle profile = decEq (scaled_pressure_change profile) 0
+test_profile BetweenRockFaces profile = Yes (scaled_pressure_change profile ** Refl)
+
+-- q = p/(reference density × Coriolis parameter). A km times a cm/s is 10 m²/s.
+contribution : Band → Integer
+contribution band = 10 × cast band.width_km × band.mean_cm_per_s
+
+scaled_pressure_change (Measured first rest) =
+  foldl (\sum, band ⇒ sum + contribution band) (contribution first) rest
+
+levels : Integer → List Band → List Integer
+levels start [] = [start]
+levels start (band :: more) = start :: levels (start + contribution band) more
+
+-- Constructed examples. Each profile is presented to both interpretations.
+southward : Profile
+southward = Measured (Across 2 (negate 1)) [Across 1 (negate 2), Across 1 3]
+
+balanced : Profile
+balanced = Measured (Across 2 (negate 1)) [Across 1 (negate 2), Across 1 4]
+
+-- The unweighted sum passes here. The integral must fail.
+rotated : Profile
+rotated = Measured (Across 1 (negate 2)) [Across 1 3, Across 2 (negate 1)]
+
+cannot_close : Requirement WetCircle PressureLoop.southward → Void
+cannot_close Refl impossible
+
+rotating_preserves_change : scaled_pressure_change PressureLoop.rotated = scaled_pressure_change PressureLoop.southward
+rotating_preserves_change = Refl
+
+return_closes : Requirement WetCircle PressureLoop.balanced
+return_closes = Refl
+
+ridge_answer : Requirement BetweenRockFaces PressureLoop.southward
+ridge_answer = (negate 10 ** Refl)
+
+report : Text → Integer → Profile → IO ()
+report label start profile = do
+  putStrLn (label ++ "   q = " ++ show (levels start (profile.first :: profile.rest)))
+  case test_profile WetCircle profile of
+    Yes _ ⇒ putStrLn "circle   closes"
+    No _ ⇒ putStrLn "circle   incompatible"
+  case test_profile BetweenRockFaces profile of
+    Yes (jump ** _) ⇒ putStrLn ("cut      required change in q = " ++ show jump)
+    No _ ⇒ putStrLn "cut      incompatible"
+
+main : IO ()
+main = do
+  report "southward" 0 southward
+  report "balanced" 0 balanced
+  report "same loop, shifted start and datum" 100 rotated
