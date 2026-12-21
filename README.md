@@ -8,6 +8,10 @@ A related question for the ocean is what you can learn from the arrival of a wav
 
 [Start with a mathematical operation](differential-equations/README.md#start-with-a-mathematical-operation) · [Find a textbook](differential-equations/README.md#find-a-textbook) · [Index of all 51 cases](differential-equations/uses.tsv)
 
+## [Why both ends of a turnbuckle go in](turnbuckle.md)
+
+Cut a threaded rod in half and turn one piece end for end. A coupling nut takes up on one side and pays out on the other. On a chain between sprockets, a turnbuckle takes up on both sides. [Watch a paint mark in a mirror](turnbuckle.md#a-mirror-across-the-middle) to see which thread has to change.
+
 ## Where can the cold water come back?
 
 In [*The Ocean Physics Behind Net Zero*](https://www.gresham.ac.uk/watch-now/ocean-zero), Myles Allen stops to object to an animation of the great ocean conveyor. The picture has water plunging into the depths in a few places and apparently popping back up at other places. Why should the return trip look like the outward trip?
