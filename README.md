@@ -1,5 +1,13 @@
 # Exemplia gratia
 
+## [51 applications from differential equations books](differential-equations/README.md)
+
+Take equal amounts of water from two opposite buckets of a wheel and pour them into another opposite pair. The centre of mass stays put. Will the redistribution still be invisible to the axle **after the wheel starts turning**? [Which changes stay hidden, and why?](differential-equations/records.md#water-hidden-from-a-wheel-axle)
+
+A related question for the ocean is what you can learn from the arrival of a wave about the arrival of the water itself. [Follow the bore and the dye separately](differential-equations/fronts.md#the-bore-outruns-the-dye) or [reverse the circulation in a salt budget](differential-equations/thermal.md#the-direction-of-the-ocean-conveyor).
+
+[Start with a mathematical operation](differential-equations/README.md#start-with-a-mathematical-operation) · [Find a textbook](differential-equations/README.md#find-a-textbook) · [Index of all 51 cases](differential-equations/uses.tsv)
+
 ## Where can the cold water come back?
 
 In [*The Ocean Physics Behind Net Zero*](https://www.gresham.ac.uk/watch-now/ocean-zero), Myles Allen stops to object to an animation of the great ocean conveyor. The picture has water plunging into the depths in a few places and apparently popping back up at other places. Why should the return trip look like the outward trip?
