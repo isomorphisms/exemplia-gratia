@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 468" width="720" height="468" role="img" aria-labelledby="title desc">
+  <title id="title">A web turning around a roller in side view</title>
+  <desc id="desc">Three equal lengths of web appear in teal around the right half of the roller. The tangent points right at the top, down at the side, and left at the bottom. Their projections on the fixed x axis are plus one, zero and minus one. The width points into the page. With no stretch, the patch area remains unchanged.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="16" refX="11" refY="8" orient="auto">
+      <path d="M0 0 17 8 0 16 4 8Z" fill="#a73d18"/>
+    </marker>
+    <marker id="axis" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M0 0 12 6 0 12Z" fill="#152f3a"/>
+    </marker>
+  </defs>
+  <rect width="720" height="468" fill="#faf9f3"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#152f3a">
+    <text x="29" y="39" font-size="24" font-weight="bold">One material patch around a roller</text>
+    <text x="691" y="39" font-size="21" fill="#a73d18" text-anchor="end">∂x/∂s = cos θ</text>
+    <path d="M29 57H691" stroke="#c2cfca" stroke-width="1.5"/>
+    <!-- Roller section in the x,z plane. Its right semicircle is the web path. -->
+    <circle cx="173" cy="235" r="132" fill="#e8eeeb" stroke="#91a9a5" stroke-width="2"/>
+    <path d="M25 103H173 A132 132 0 0 1 173 367H25" stroke="#527071" stroke-width="4" fill="none"/>
+    <!-- Each marked arc subtends pi/12. At the ends these are one-sided neighbourhoods. -->
+    <g stroke="#006d69" fill="none" stroke-width="14">
+      <path d="M173 103A132 132 0 0 1 207.164 107.498"/>
+      <path d="M303.871 217.771A132 132 0 0 1 303.871 252.229"/>
+      <path d="M207.164 362.502A132 132 0 0 1 173 367"/>
+    </g>
+    <g fill="none" stroke="#a73d18" stroke-width="5" marker-end="url(#arrow)">
+      <path d="M173 103H274"/>
+      <path d="M305 235V336"/>
+      <path d="M173 367H72"/>
+    </g>
+    <g fill="#faf9f3" stroke="#a73d18" stroke-width="3">
+      <circle cx="173" cy="103" r="5"/><circle cx="305" cy="235" r="5"/><circle cx="173" cy="367" r="5"/>
+    </g>
+    <g stroke="#152f3a" stroke-width="2.5" fill="none">
+      <path d="M173 223V165" marker-end="url(#axis)"/>
+      <path d="M185 235H246" marker-end="url(#axis)"/>
+      <circle cx="173" cy="235" r="12"/>
+      <path d="M165 227L181 243M165 243L181 227"/>
+    </g>
+    <g font-size="22" font-style="italic">
+      <text x="166" y="152">z</text>
+      <text x="254" y="242">x</text>
+    </g>
+    <text x="173" y="277" text-anchor="middle" font-size="19"><tspan font-style="italic">w</tspan> into the page</text>
+    <g stroke="#91a9a5" stroke-width="1.6" stroke-dasharray="4 5">
+      <path d="M286 103H364M319 235H364M226 367H364"/>
+    </g>
+    <g font-size="24" font-weight="bold" fill="#a73d18">
+      <text x="378" y="108">+1</text>
+      <text x="378" y="240">0</text>
+      <text x="378" y="372">−1</text>
+    </g>
+    <g font-size="21" font-weight="bold">
+      <text x="443" y="108">Travels right</text>
+      <text x="443" y="240">Travels down</text>
+      <text x="443" y="372">Travels left</text>
+    </g>
+    <g font-size="18">
+      <text x="378" y="137">Projection along positive x</text>
+      <text x="378" y="269">Edge-on when seen from above</text>
+      <text x="378" y="401">Projection along negative x</text>
+    </g>
+    <path d="M29 420H691" stroke="#c2cfca" stroke-width="1.5"/>
+    <path d="M29 444H65" stroke="#006d69" stroke-width="11"/>
+    <text x="81" y="451" font-size="19" fill="#006d69" font-weight="bold">Equal arc length and width give equal surface area.</text>
+  </g>
+</svg>

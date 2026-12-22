@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 502" width="720" height="502" role="img" aria-labelledby="title description">
+  <title id="title">One turn of the sleeve with a 1 mm lead at each end</title>
+  <desc id="description">The two diagrams keep the sleeve centred. With two right-hand threads both pins move right by 1 mm. With the thread at the right replaced by a left-hand thread, the right pin moves left by 1 mm. Pin spacing decreases by 2 mm.</desc>
+  <defs>
+    <g id="sleeve">
+      <path d="M248 -24 L260 -34 H460 L472 -24 V24 L460 34 H260 L248 24 Z" fill="#243c4b"/>
+      <path d="M253 -22 H467 M253 22 H467 M360 -22 V22" fill="none" stroke="#627b86" stroke-width="2"/>
+    </g>
+    <g id="pin">
+      <circle r="21" fill="#f8f7f2" stroke="#273f4c" stroke-width="5"/>
+      <circle r="11" fill="currentColor"/>
+    </g>
+    <g id="motion" fill="currentColor">
+      <path d="M0 -3 H27 V-10 L40 0 L27 10 V3 H0Z"/>
+    </g>
+    <g id="left">
+      <path d="M25 0 H160" stroke="#98a5ab" stroke-width="23"/>
+      <path d="M25 0 H160" stroke="#506773" stroke-width="10" stroke-dasharray="19 8"/>
+      <path d="M160 0 H251" stroke="#b9d8d3" stroke-width="30"/>
+      <path d="M182 -15 l9 30 M197 -15 l9 30 M212 -15 l9 30 M227 -15 l9 30 M242 -15 l9 30" fill="none" stroke="#086960" stroke-width="4"/>
+      <path d="M120 -57 V37" stroke="#596775" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <g color="#086960">
+        <use xlink:href="#pin" x="160"/>
+        <use xlink:href="#motion" x="120" y="-48"/>
+      </g>
+    </g>
+    <g id="right">
+      <path d="M0 0 H120" stroke="#98a5ab" stroke-width="23"/>
+      <path d="M0 0 H120" stroke="#506773" stroke-width="10" stroke-dasharray="19 8"/>
+      <use xlink:href="#pin" color="#af4519"/>
+    </g>
+    <clipPath id="chain"><rect x="0" y="-40" width="695" height="80"/></clipPath>
+    <g id="common">
+      <use xlink:href="#left"/>
+      <path d="M600 -57 V37" stroke="#596775" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <use xlink:href="#sleeve"/>
+    </g>
+  </defs>
+  <rect width="720" height="502" fill="#f8f7f2"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#1c3342">
+    <g font-size="29" font-weight="bold">
+      <text x="25" y="47">Coupling nut</text>
+      <text x="695" y="47" text-anchor="end">Same span</text>
+      <text x="25" y="252">Turnbuckle</text>
+      <text x="695" y="252" text-anchor="end">2 mm shorter</text>
+    </g>
+    <path d="M25 199 H695 M25 406 H695" stroke="#c6cdc9" stroke-width="2"/>
+    <g transform="translate(0 133)">
+      <path d="M470 0 H640" stroke="#f3cfb6" stroke-width="30"/>
+      <path d="M472 -15 l9 30 M487 -15 l9 30 M502 -15 l9 30 M517 -15 l9 30 M532 -15 l9 30 M547 -15 l9 30 M562 -15 l9 30 M577 -15 l9 30 M592 -15 l9 30 M607 -15 l9 30" fill="none" stroke="#af4519" stroke-width="4"/>
+      <g clip-path="url(#chain)"><use xlink:href="#right" x="640"/></g>
+      <use xlink:href="#common"/>
+      <use xlink:href="#motion" x="600" y="-48" color="#af4519"/>
+      <g font-size="23" text-anchor="middle" fill="white">
+        <text x="305" y="8">Right</text><text x="415" y="8">Right</text>
+      </g>
+    </g>
+    <g transform="translate(0 338)">
+      <path d="M470 0 H560" stroke="#f3cfb6" stroke-width="30"/>
+      <path d="M478 -15 l-9 30 M493 -15 l-9 30 M508 -15 l-9 30 M523 -15 l-9 30 M538 -15 l-9 30" fill="none" stroke="#af4519" stroke-width="4"/>
+      <g clip-path="url(#chain)"><use xlink:href="#right" x="560"/></g>
+      <use xlink:href="#common"/>
+      <use xlink:href="#motion" transform="translate(600 -48) scale(-1 1)" color="#af4519"/>
+      <g font-size="23" text-anchor="middle" fill="white">
+        <text x="305" y="8">Right</text><text x="415" y="8">Left</text>
+      </g>
+    </g>
+    <g font-size="22">
+      <path d="M36 424 V449" stroke="#596775" stroke-width="3" stroke-dasharray="6 4"/>
+      <text x="59" y="445">Pin before</text>
+      <circle cx="241" cy="437" r="10" fill="#273f4c"/>
+      <text x="264" y="445">Pin after</text>
+      <use xlink:href="#motion" x="417" y="437" color="#273f4c"/>
+      <text x="472" y="445">1 mm travel</text>
+      <text x="25" y="482" font-size="20" fill="#435866">One turn relative to the pins. Thread hand marked on sleeve.</text>
+    </g>
+  </g>
+</svg>

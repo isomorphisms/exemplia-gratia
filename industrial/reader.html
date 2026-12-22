@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Can a belt walk uphill? · Exemplia gratia</title>
+<title>Industrial mechanics · Exemplia gratia</title>
 <style>
 :root{color-scheme:light dark;--paper:#fcfbf7;--ink:#152f3a;--green:#006d69;--red:#a73d18;--line:#c5d2cc;--tint:#e5f1ec;--grain:#9fbdb6}
 @media(prefers-color-scheme:dark){:root{--paper:#111e23;--ink:#e6efeb;--green:#7dded1;--red:#ffac82;--line:#395052;--tint:#1c3437;--grain:#43706a}}
@@ -41,13 +41,25 @@ section input{display:block;accent-color:var(--green);width:100%;min-height:2.75
 footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.88rem}
 @media(max-width:480px){body{font-size:1.07rem}td,th{padding:.4rem .25rem}table{font-size:.82rem}header span{font-size:.65rem}nav{gap:.2rem 1rem;margin-bottom:1rem}section label{font-size:.88rem}}
 @media print{section,table,img{break-inside:avoid}input,nav{display:none!important}body{font-size:11pt}}
+select{border:1px solid var(--grain);color:var(--ink);background:var(--paper);padding:.55rem;border-radius:.35rem;font:inherit;max-width:100%}
+section label.choice{align-items:center;gap:.3rem;flex-wrap:wrap;margin:.6rem 0}
+section h3{line-height:1.4}
+[hidden]{display:none!important}
+a{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<header><b>Exemplia gratia</b><span>Industrial topology</span></header>
+<header><b>Exemplia gratia</b><span>Industrial mechanics</span></header>
 <nav aria-label="Contents">
+<a href="#why-both-ends-of-a-turnbuckle-go-in">Threads</a>
+<a href="#the-roller-on-the-other-side">Idlers</a>
+<a href="#which-loop-did-the-counter-count">Edge winding</a>
+<a href="#the-printer-ribbon">Ribbon</a>
 <a href="#the-high-end-of-a-straight-roll">Steering</a>
 <a href="#when-both-edges-agree">Press felt</a>
+<a href="#around-the-roller">Projection</a>
+<a href="#weigh-the-same-patch-twice">Coating</a>
+<a href="#the-planter-transmission">Planter</a>
 <a href="#the-gripper-and-the-tooth">Gripper chain</a>
 <a href="#one-marked-spider-tooth">Differential</a>
 <a href="#the-clifford-torus-in-the-differential">Quaternions</a>
@@ -55,7 +67,53 @@ footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-si
 <main>
 $body$
 </main>
-<footer><a href="#can-a-belt-walk-uphill">Back to the first roller ↑</a> · Reading and experiments work offline. References open online.</footer>
+<footer><a href="#why-both-ends-of-a-turnbuckle-go-in">Back to the turnbuckle ↑</a> · Reading and experiments work offline. References open online.</footer>
+
+<template id="screw-model">
+<section aria-labelledby="screw-label">
+<h3 id="screw-label">Watch both pins from the same frame</h3>
+<svg viewBox="0 0 360 114" role="img" aria-label="The dotted lines stay at the original pin centres. The filled circles show the new positions.">
+  <path d="M64 6V96 M296 6V96" stroke="var(--grain)" stroke-width="2" stroke-dasharray="4 4"/>
+  <path id="rods" stroke="var(--grain)" stroke-width="10"/>
+  <g id="sleeve">
+    <rect x="125" y="30" width="110" height="44" rx="6" fill="var(--ink)"/>
+    <path d="M180 30V74" stroke="var(--paper)"/>
+    <g text-anchor="middle" font-size="14" fill="var(--paper)">
+      <text x="152" y="57">RH</text><text id="tap" x="208" y="57">LH</text>
+    </g>
+  </g>
+  <circle id="left-pin" cy="52" r="9" fill="var(--green)"/>
+  <circle id="right-pin" cy="52" r="9" fill="var(--red)"/>
+  <path id="gap" fill="none" stroke-width="1.5" stroke="var(--ink)"/>
+</svg>
+<div class="readings" aria-live="polite"><span>Left travel<b id="left-travel"></b></span><span>Gap change<b id="gap-change"></b></span><span>Right travel<b id="right-travel"></b></span></div>
+<label class="choice">Right rod and tap<select id="pair"><option value="-1000">LH · 1 mm</option><option value="1000">RH · 1 mm</option><option value="1200">RH · 1.2 mm</option></select></label>
+<label class="choice">Fixed reference<select id="fixed"><option value="sleeve">Sleeve centre</option><option value="left">Left pin</option></select></label>
+<label for="screw-turns">Sleeve turns<output id="rotation" for="screw-turns"></output></label>
+<input id="screw-turns" type="range" min="-2" max="2" value="1" step=".25">
+<div class="note">The left rod is RH with a 1 mm lead. With the left pin fixed, the sleeve translates. Watch what happens to the gap change.</div>
+</section>
+</template>
+
+<template id="chain-model">
+<section aria-labelledby="chain-label">
+<h3 id="chain-label">One step brings both shafts home</h3>
+<svg viewBox="0 0 360 126" role="img" aria-label="Drive, driven and chain phase at a whole number of two-shaft returns.">
+  <g fill="var(--tint)" stroke="var(--green)" stroke-width="1.7">
+    <circle cx="60" cy="64" r="43"/><circle cx="180" cy="64" r="43"/><circle cx="300" cy="64" r="43"/>
+  </g>
+  <path d="M60 11V21 M180 11V21 M300 11V21" stroke="var(--ink)" stroke-width="3"/>
+  <path d="M60 64V21 M180 64V21" stroke="var(--green)" stroke-width="3"/>
+  <g fill="var(--green)"><circle cx="60" cy="21" r="5"/><circle cx="180" cy="21" r="5"/></g>
+  <g id="chain-mark"><path d="M300 64V21" stroke="currentColor" stroke-width="3"/><circle cx="300" cy="21" r="5" fill="currentColor"/></g>
+</svg>
+<div class="readings" aria-live="polite"><span>Driver turns<b id="driver"></b></span><span>Driven turns<b id="driven"></b></span><span>Link phase<b id="phase"></b></span></div>
+<label class="choice">Sprockets<select id="driver-teeth"><option value="17">17 → 28</option><option value="28">28 → 17</option></select></label>
+<label for="returns">Shaft returns<output id="returns-count" for="returns"></output></label>
+<input id="returns" type="range" min="0" max="26" value="1" step="1">
+<div class="note" aria-live="polite" id="advance"></div>
+</section>
+</template>
 
 <template id="felt-model">
 <section aria-labelledby="felt-label">
@@ -102,6 +160,46 @@ $body$
   const insert = (template,after) => after.after(find(template).content.cloneNode(true));
   const format = value => String(value).replace('-', '−');
   const listen = (id,callback) => find(id).addEventListener('input',callback);
+
+  insert('screw-model',document.querySelector('#what-the-pins-measure ~ table'));
+  function update_screw(){
+    const turns = Number(find('screw-turns').value), lead = Number(find('pair').value);
+    const shift = find('fixed').value === 'left' ? -1000*turns : 0;
+    const left = shift + 1000*turns, right = shift + lead*turns;
+    const mm = travel => format(travel/1000)+' mm';
+    const left_x = 64+0.012*left, right_x = 296+0.012*right;
+    find('rotation').textContent = format(turns);
+    find('left-travel').textContent = mm(left);
+    find('right-travel').textContent = mm(right);
+    find('gap-change').textContent = mm(right-left);
+    find('left-pin').setAttribute('cx',left_x);
+    find('right-pin').setAttribute('cx',right_x);
+    find('rods').setAttribute('d','M'+left_x+' 52H'+right_x);
+    find('gap').setAttribute('d','M'+left_x+' 85v14m0 -7H'+right_x+'m0 -7v14');
+    find('sleeve').setAttribute('transform','translate('+(0.012*shift)+' 0)');
+    find('tap').textContent = lead < 0 ? 'LH' : 'RH';
+  }
+  ['screw-turns','pair','fixed'].forEach(id=>listen(id,update_screw));
+  update_screw();
+
+  insert('chain-model',document.querySelector('#a-mark-on-each-shaft-and-one-on-the-chain ~ p img').parentElement);
+  function update_chain(){
+    const count = Number(find('returns').value), driver = Number(find('driver-teeth').value);
+    const driven = driver === 17 ? 28 : 17;
+    const advance = count*driver*driven, phase = advance%104;
+    find('driver').textContent = advance/driver;
+    find('driven').textContent = advance/driven;
+    find('phase').textContent = phase+' / 104';
+    find('returns-count').textContent = count;
+    find('chain-mark').style.color = phase ? 'var(--red)' : 'var(--green)';
+    find('chain-mark').setAttribute('transform','rotate('+(360*phase/104)+' 300 64)');
+    find('advance').textContent = advance+' pitches. '+(count===0 ? 'All marks start at zero.' :
+      phase===0 ? 'First joint return after 119 chain laps.' :
+      Math.floor(advance/104)+' full laps plus '+phase+' pitches.');
+  }
+  listen('returns',update_chain);
+  listen('driver-teeth',update_chain);
+  update_chain();
 
   const felt_image = document.querySelector('#when-both-edges-agree ~ p img').parentElement;
   insert('felt-model',felt_image);

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 462" width="720" height="462" role="img" aria-labelledby="title desc">
+  <title id="title">When do all three marks return?</title>
+  <desc id="desc">Each dial counts pitches modulo a tooth or link count. Only the link is out of phase after 476 pitches. After 12,376 pitches all marks are at the top.</desc>
+  <defs>
+    <g id="dial" fill="none" stroke="#537475" stroke-width="2">
+      <circle r="42" fill="#fdfdf9"/>
+      <path d="M-42 0h7 M35 0h7 M0 35v7 M0 -52v10"/>
+      <circle r="3" fill="#537475"/>
+    </g>
+    <g id="home">
+      <use xlink:href="#dial"/>
+      <path d="M0 0V-42" stroke="#006d69" stroke-width="4"/>
+      <circle cy="-42" r="7" fill="#006d69"/>
+    </g>
+  </defs>
+  <rect width="720" height="462" rx="5" fill="#faf9f3"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#152f3a">
+    <text x="24" y="36" font-size="24" font-weight="bold">Three marks on the planter drive</text>
+    <text x="24" y="70" font-size="18">Count pitches from the start. Twelve o’clock means back at zero.</text>
+    <path d="M24 88H696M24 250H696" stroke="#b6cac6" stroke-width="1.6"/>
+    <g text-anchor="middle" font-size="19" font-weight="bold">
+      <text x="291" y="121">Driver · 17</text>
+      <text x="455" y="121">Driven · 28</text>
+      <text x="617" y="121">Chain · 104</text>
+    </g>
+    <g font-size="23" font-weight="bold">
+      <text x="24" y="184">476 pitches</text>
+      <text x="24" y="314">12,376 pitches</text>
+    </g>
+    <g font-size="18">
+      <text x="24" y="212">Both shafts</text>
+      <text x="24" y="342">All three</text>
+    </g>
+    <g transform="translate(0 189)">
+      <use xlink:href="#home" x="291"/>
+      <use xlink:href="#home" x="455"/>
+      <use xlink:href="#dial" x="617"/>
+      <!-- Phase = 60/104 of a circuit, measured clockwise from the top. -->
+      <g transform="translate(617 0) rotate(207.6923077)">
+        <path d="M0 0V-42" stroke="#a73d18" stroke-width="4"/>
+        <circle cy="-42" r="7" fill="#a73d18"/>
+      </g>
+      <text x="613" y="24" font-size="18" font-weight="bold" fill="#a73d18">60</text>
+    </g>
+    <g transform="translate(0 320)">
+      <use xlink:href="#home" x="291"/>
+      <use xlink:href="#home" x="455"/>
+      <use xlink:href="#home" x="617"/>
+    </g>
+    <path d="M24 386H696" stroke="#b6cac6" stroke-width="1.6"/>
+    <g font-size="19" fill="#006d69" text-anchor="middle" font-weight="bold">
+      <text x="291" y="425">728 turns</text>
+      <text x="455" y="425">442 turns</text>
+      <text x="617" y="425">119 laps</text>
+    </g>
+  </g>
+</svg>

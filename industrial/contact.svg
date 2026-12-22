@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 720 430" width="720" height="430" role="img" aria-labelledby="title desc">
+  <title id="title">The same rightward belt travel requires opposite roll rotations</title>
+  <desc id="desc">Side views with x right and z up. The dashed marks stay on the upper face.
+  Without slip, a lower roll touching the plain underside turns clockwise at its top.
+  An upper roll touching the marked face turns counterclockwise at its bottom.</desc>
+  <defs>
+    <g id="roll">
+      <circle r="55" fill="#dce5e2" stroke="#152f3a" stroke-width="2.5"/>
+      <circle r="10" fill="#f8f6ef" stroke="#152f3a" stroke-width="2.5"/>
+      <path d="M-33 0A33 33 0 1 1 33 0" fill="none" stroke="#a73d18" stroke-width="5"/>
+      <path d="M23 -3L43 -3 33 16Z" fill="#a73d18"/>
+    </g>
+    <g id="belt">
+      <path d="M26 177H334V197H26Z" fill="#c7e5df"/>
+      <path d="M26 177H334" stroke="#006d69" stroke-width="6" stroke-dasharray="14 7"/>
+      <path d="M26 197H334" stroke="#152f3a" stroke-width="4"/>
+      <path d="M244 148H304V139L326 151 304 163V154H244Z" fill="#006d69"/>
+    </g>
+  </defs>
+  <rect width="720" height="430" rx="10" fill="#f8f6ef"/>
+  <path d="M360 23V355M25 370H695" stroke="#bdcbc6" stroke-width="1.5"/>
+  <use xlink:href="#roll" transform="translate(180 252)"/>
+  <use xlink:href="#roll" transform="translate(540 122) scale(1 -1)"/>
+  <use xlink:href="#belt"/>
+  <use xlink:href="#belt" x="360"/>
+  <g fill="#a73d18" stroke="#f8f6ef" stroke-width="2">
+    <circle cx="180" cy="197" r="7"/>
+    <circle cx="540" cy="177" r="7"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#152f3a" text-anchor="middle">
+    <g font-size="29" font-weight="700">
+      <text x="180" y="43">Roll below</text>
+      <text x="540" y="43">Roll above</text>
+    </g>
+    <g font-size="24">
+      <text x="180" y="107">Plain side in contact</text>
+      <text x="540" y="267">Marked side in contact</text>
+    </g>
+    <g font-size="27" fill="#a73d18" font-weight="700">
+      <text x="180" y="345">Clockwise</text>
+      <text x="540" y="345">Counterclockwise</text>
+    </g>
+    <g font-size="22" text-anchor="start">
+      <path d="M32 405H79M32 405V384" fill="none" stroke="#152f3a" stroke-width="2.5"/>
+      <path d="M26 389L32 378 38 389ZM75 399L86 405 75 411Z"/>
+      <text x="92" y="412">x</text>
+      <text x="44" y="395">z</text>
+      <path d="M143 400H200" stroke="#006d69" stroke-width="6" stroke-dasharray="14 7"/>
+      <text x="212" y="408">Marked face</text>
+      <path d="M399 400H456" stroke="#152f3a" stroke-width="4"/>
+      <text x="469" y="408">Plain underside</text>
+    </g>
+  </g>
+</svg>
